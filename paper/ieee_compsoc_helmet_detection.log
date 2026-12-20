@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 16:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 17:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1068,43 +1068,43 @@ Underfull \hbox (badness 10000) in paragraph at lines 393--394
  []
 
 [6]
-Underfull \hbox (badness 1502) in paragraph at lines 510--511
+Underfull \hbox (badness 1502) in paragraph at lines 457--458
 \T1/ptm/m/n/8.03 (+20) repos-i-tory. [On-line]. Avail-able: []$https : / / gith
 ub . com / njvisionpower /
  []
 
-[7]
-Underfull \hbox (badness 3872) in paragraph at lines 516--517
+
+Underfull \hbox (badness 3872) in paragraph at lines 463--464
 []\T1/ptm/m/n/8.03 (+20) M. Go-choo, ``Safety hel-met de-tec-tion with ex-tende
 d la-bels
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 537--538
+[7]
+Underfull \hbox (badness 10000) in paragraph at lines 484--485
 []\T1/ptm/m/n/8.03 (+20) TorchVision, ``\T1/pcr/m/n/8.03 retinanet_resnet50_fpn
 \T1/ptm/m/n/8.03 (+20) : Model
  []
 
 
-Underfull \hbox (badness 3260) in paragraph at lines 567--568
+Underfull \hbox (badness 3260) in paragraph at lines 514--515
 []\T1/ptm/m/n/8.03 (+20) Ultralytics, ``RT-DETR trainer source code.'' [On-line
 ]. Avail-
  []
 
 
-Underfull \hbox (badness 6380) in paragraph at lines 567--568
+Underfull \hbox (badness 6380) in paragraph at lines 514--515
 \T1/ptm/m/n/8.03 (+20) able: []$https : / / github . com / ultralytics / ultral
 ytics / blob / main / ultralytics /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 573--574
+Underfull \hbox (badness 10000) in paragraph at lines 520--521
 []\T1/ptm/m/n/8.03 (+20) COCO Con-sor-tium, ``\T1/pcr/m/n/8.03 pycocotools.coco
 eval.COCOeval
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 573--574
+Underfull \hbox (badness 2042) in paragraph at lines 520--521
 \T1/ptm/m/n/8.03 (+20) cocoapi / blob / master / PythonAPI / pycocotools / coco
 eval . py$[] (ac-cessed
  []
@@ -1121,17 +1121,17 @@ Before submitting the final camera ready copy, remember to:
  process uses the appropriate paper size.
 
 - LAST -
-Extra skip:5.53291pt
-Left:401.59543pt/0.0pt
-Right:394.62521pt/1.4373pt
-Split: 362.37286pt
-Output:362.37286pt
-Pageshrink: 7.5pt
-Pagestretch: 7.5pt
-@colht:411.06847pt
-FLUSHEND [output]: 397.35564pt
-FLUSHEND [leftcolumn badness]: 12
-FUSHEND [rightcolumn badness]: 7
+Extra skip:0.0pt
+Left:310.32158pt/1.73842pt
+Right:310.32158pt/1.4373pt
+Split: 309.71745pt
+Output:309.71745pt
+Pageshrink: 0.0pt
+Pagestretch: 0.0pt
+@colht:652.03537pt
+FLUSHEND [output]: 309.71745pt
+FLUSHEND [leftcolumn badness]: 0
+FUSHEND [rightcolumn badness]: 0
 [8] (ieee_compsoc_helmet_detection.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1139,36 +1139,34 @@ L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `ieee_compsoc_helmet_detection.out' has not c
 hanged.
-(rerunfilecheck)             Checksum: 7D2ACCAC1654DD25FADD745E45F1DB48;3803.
+(rerunfilecheck)             Checksum: E93576775E0FD3A61DCB367992F5A8E7;3577.
  ) 
 Here is how much of TeX's memory you used:
- 25798 strings out of 474486
- 482915 string characters out of 5743754
- 1979542 words of memory out of 5000000
- 47079 multiletter control sequences out of 15000+600000
- 725990 words of font info for 498 fonts, out of 8000000 for 9000
+ 25760 strings out of 474486
+ 482467 string characters out of 5743754
+ 1962542 words of memory out of 5000000
+ 47068 multiletter control sequences out of 15000+600000
+ 713999 words of font info for 482 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,14n,87p,1650b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,87p,1650b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmmi7.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/amsfonts/cm/cmmi8.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmr10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/moham/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/moham/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/moham/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/moh
-am/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/U
-sers/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:
-/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><
-C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><
-C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb>
-<C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-<C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb
->
-Output written on ieee_compsoc_helmet_detection.pdf (8 pages, 279149 bytes).
+blic/amsfonts/cm/cmr10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/amsfonts/cm/cmr7.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/moham/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/moham/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/moham/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/moh
+am/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/m
+oham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users
+/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users
+/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/User
+s/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/User
+s/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on ieee_compsoc_helmet_detection.pdf (8 pages, 265192 bytes).
 PDF statistics:
- 381 PDF objects out of 1000 (max. 8388607)
- 87 named destinations out of 1000 (max. 500000)
- 103069 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 366 PDF objects out of 1000 (max. 8388607)
+ 83 named destinations out of 1000 (max. 500000)
+ 94869 words of extra memory for PDF output out of 106986 (max. 10000000)
 

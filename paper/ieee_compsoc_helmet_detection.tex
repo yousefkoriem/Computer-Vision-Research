@@ -394,60 +394,7 @@ For mAP evaluation, predictions are retained down to confidence $0.001$ and capp
 
 Precision, recall, and F1 use class-aware, one-to-one greedy matching at $\text{IoU} \ge 0.50$, where a class swap counts as a false positive for the predicted class and a false negative for the true class. Macro-F1 is the unweighted mean of the two class F1 scores. For each model, one global confidence threshold is selected on the validation set by maximizing macro-F1 over $[0.001, 0.999]$ (step $0.001$, breaking ties toward the higher threshold) and frozen prior to test evaluation. Additionally, a diagnostic $3\times3$ confusion matrix matches predictions in descending confidence order to the highest-IoU unmatched ground-truth box at $\text{IoU} \ge 0.50$ regardless of class, explicitly separating helmet-status swaps from missed heads and background false alarms.
 
-Uncertainty is quantified via a paired 1,000-resample image-level bootstrap estimating 95\% confidence intervals for \texttt{mAP@50--95}, \texttt{unhelmeted\_head} recall, and pairwise AP differences. Runtime efficiency is profiled at batch size~1 after 50 warm-up iterations and at least 300 CUDA-synchronized timed runs, reporting median and interquartile range (IQR) for model-only and end-to-end latency, $\text{FPS} = 1000 / \text{median end-to-end latency (ms)}$, exact two-class parameters, \texttt{fvcore} GFLOPs at $640\times640$ (1 FMA = 1 FLOP)~\cite{fvcore}, inference-only weight size (MB), peak GPU memory (GB), and training time.
-
-\section{Results to Complete After Training}
-Tables~\ref{tab:res_primary}--\ref{tab:res_cm} are pre-registered result templates to be populated strictly from the locked SHEL5K test set after training completes. Any re-annotated GDUT-HWD external-domain test results will be reported separately and never merged with SHEL5K scores or used for model selection.
-
-\begin{table*}[!t]
-\centering
-\caption{Primary SHEL5K Test-Set Detection Results Template (H = Helmeted Head, U = Unhelmeted Head, CI = 95\% Paired Image-Level Bootstrap Interval)}
-\label{tab:res_primary}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{L{2.8cm} C{1.4cm} C{2.3cm} C{1.3cm} C{2.1cm} Y C{1.5cm}}
-\toprule
-\textbf{Model} & \textbf{mAP@50} & \textbf{mAP@50--95 (95\% CI)} & \textbf{AP\textsubscript{small}} & \textbf{AP@50--95 (H / U)} & \textbf{Precision / Recall / F1 (H and U)} & \textbf{Val. Conf.} \\
-\midrule
-RetinaNet-R50-FPN (random init.) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
-YOLO11s (COCO) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
-RT-DETR-L (COCO) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\begin{table*}[!t]
-\centering
-\caption{Efficiency and Compute Measurements Template (fvcore GFLOPs at $640\times640$; Peak Memory at Batch Size 1; Median Model / End-to-End Latency)}
-\label{tab:res_eff}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{L{3.1cm} C{2.4cm} C{1.8cm} C{2.1cm} C{2.1cm} C{2.6cm} Y}
-\toprule
-\textbf{Model} & \textbf{Params / GFLOPs} & \textbf{Weights (MB)} & \textbf{Peak GPU Mem. (GB)} & \textbf{Training Time} & \textbf{Latency: Model / E2E (ms)} & \textbf{FPS} \\
-\midrule
-RetinaNet-R50-FPN & --- / --- & --- & --- & --- & --- / --- & --- \\
-YOLO11s & --- / --- & --- & --- & --- & --- / --- & --- \\
-RT-DETR-L & --- / --- & --- & --- & --- & --- / --- & --- \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\begin{table}[!t]
-\centering
-\caption{Diagnostic $3\times3$ Confusion Matrix Template (Per Model, $\text{IoU} \ge 0.50$, Validation-Selected Threshold; Bottom-Right Undefined)}
-\label{tab:res_cm}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\columnwidth}{L{2.35cm} C{1.75cm} C{1.95cm} Y}
-\toprule
-\textbf{Actual $\backslash$ Pred.} & \textbf{Helmeted (H)} & \textbf{Unhelmeted (U)} & \textbf{BG / Missed} \\
-\midrule
-Helmeted (H) & --- & --- & --- \\
-Unhelmeted (U) & --- & --- & --- \\
-Background / FA & --- & --- & N/A \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Uncertainty is quantified via a paired 1,000-resample image-level bootstrap estimating 95\% confidence intervals for \texttt{mAP@50--95}, \texttt{unhelmeted\_head} recall, and pairwise AP differences. Runtime efficiency is profiled at batch size~1 after 50 warm-up iterations and at least 300 CUDA-synchronized timed runs, reporting median and interquartile range (IQR) for model-only and end-to-end latency, $\text{FPS} = 1000 / \text{median end-to-end latency (ms)}$, exact two-class parameters, \texttt{fvcore} GFLOPs at $640\times640$ (1 FMA = 1 FLOP)~\cite{fvcore}, inference-only weight size (MB), peak GPU memory (GB), and training time. Any re-annotated GDUT-HWD external-domain test results will be reported separately and never merged with SHEL5K scores or used for model selection.
 
 \section{Limitations and Practical Considerations}
 Several methodological constraints govern interpretation of future results. First, SHEL5K may not capture every camera angle, climate, or regional PPE standard. Second, because initialization (random vs.\ COCO) and parameter scale (9.4M vs.\ 34.0M vs.\ 32.0M) vary across models, observed differences reflect end-to-end practical training workflows rather than pure architectural superiority. Third, resizing to $640\times640$ may attenuate fine features on distant heads, while excluding images with ambiguous heads may under-represent severely crowded scenes. Fourth, single-frame detection does not perform multi-frame worker tracking and cannot verify helmet fit, certification, structural integrity, or chin-strap fastening. Finally, operational deployment requires site-specific validation, human oversight, privacy safeguards, verification of upstream image rights~\cite{gochoo2022}, and compliance with Ultralytics AGPL-3.0 or Enterprise licensing~\cite{ultralytics_license}.
