@@ -1,0 +1,530 @@
+\documentclass[conference,compsoc]{IEEEtran}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+
+% Compact column types for IEEE tables
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\title{Head-Level Safety Helmet Detection in Construction Environments:\\
+A Practical Comparison of RetinaNet, YOLO11, and RT-DETR}
+
+\author{%
+\IEEEauthorblockN{%
+Yousef Khaled\textsuperscript{*},
+Ahmed Maher\textsuperscript{\dag},
+Yousef Rady\textsuperscript{\ddag},
+Farah Ahmed\textsuperscript{\S}, and
+Hajer Fathi\textsuperscript{\P}}
+\IEEEauthorblockA{%
+Computer Vision Research Group\\
+Student IDs: \textsuperscript{*}230399, \textsuperscript{\dag}230429, \textsuperscript{\ddag}230400, \textsuperscript{\S}230238, \textsuperscript{\P}230423}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a unified methodology and experimental design for comparing three distinct object detection paradigms applied to head-level safety helmet compliance monitoring in construction-site imagery. Each visible human head is localized with a bounding box and assigned one of two operational classes: \texttt{helmeted\_head} or \texttt{unhelmeted\_head}. Following an intra-family architectural review across convolutional, YOLO, and transformer-based detectors, we select three representative models: (1) RetinaNet with a ResNet-50 backbone and Feature Pyramid Network (FPN) trained from random initialization as a one-stage convolutional neural network (CNN) baseline; (2) YOLO11s fine-tuned from Common Objects in Context (COCO) weights; and (3) Real-Time Detection Transformer-Large (RT-DETR-L), a hybrid CNN-transformer detector fine-tuned from COCO weights. SHEL5K serves as the primary benchmark because it explicitly annotates heads with and without helmets; other public datasets (GDUT-HWD and SHWD) are restricted to optional external-domain evaluation after re-annotation and source verification. A shared preprocessing, training, and COCO-based evaluation protocol emphasizes unhelmeted-head recall, small-object localization, paired bootstrap confidence intervals, and runtime efficiency. Because model initialization and parameter scale differ across candidates, this study evaluates practical training approaches rather than isolated architectural capacity. No experimental results are claimed prior to training.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Construction safety, hardhat detection, head detection, object detection, RetinaNet, YOLO11, RT-DETR, transfer learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Safety helmets are a fundamental form of personal protective equipment (PPE) on construction sites, yet continuous manual compliance verification across large, dynamic, and crowded workspaces is impractical. Automated camera-based object detection can assist safety personnel by screening site imagery or video feeds and flagging visible heads that appear unprotected. Such systems must be treated strictly as decision-support screening aids rather than replacements for formal safety inspections or established regulatory procedures~\cite{liu2021,barlybayev2026}.
+
+Reliable head-level helmet detection is substantially more challenging than generic helmet spotting. Human heads frequently appear small in distant camera views, partially occluded by scaffolding or tools, densely clustered in crowds, or captured from steep overhead viewpoints. Illumination changes, dust, motion blur, and cluttered backgrounds further degrade visual cues. Consequently, the detector must jointly localize every visible human head and classify its helmet-wearing status within a single pass.
+
+The proposed experimental formulation is intentionally focused: a single detector predicts head bounding boxes and assigns each box to either \texttt{helmeted\_head} or \texttt{unhelmeted\_head} (Fig.~\ref{fig:pipeline}). Unlike two-pipeline systems that separately detect persons and helmets and subsequently rely on heuristic spatial matching or secondary classifiers, this unified design eliminates association errors provided both classes adhere to a consistent full-head annotation convention.
+
+Our central research question is: \emph{How do a randomly initialized one-stage CNN detector (RetinaNet-R50-FPN), a COCO-pretrained modern YOLO detector (YOLO11s), and a COCO-pretrained hybrid CNN-transformer detector (RT-DETR-L) compare in detection accuracy, safety-critical unhelmeted-head recall, localization quality, and inference cost on construction-site imagery?} Cross-source generalization will be examined only if a supplementary benchmark can be re-annotated to the exact same head-box geometry.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, minimum width=2.45cm, minimum height=1.25cm, align=center, font=\footnotesize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!80}
+]
+\node[box, fill=gray!10] (in) {\textbf{Input Image}\\[2pt]{\scriptsize Construction-site}\\{\scriptsize frame ($640\times640$)}};
+\node[box, fill=blue!8, right=of in] (det) {\textbf{Single Detector}\\[2pt]{\scriptsize Joint localization \&}\\{\scriptsize two-class prediction}};
+\node[box, fill=green!8, right=of det] (out) {\textbf{Head Detections}\\[2pt]{\scriptsize \texttt{helmeted\_head}}\\{\scriptsize \texttt{unhelmeted\_head}}};
+
+\draw[arrow] (in) -- (det);
+\draw[arrow] (det) -- (out);
+\end{tikzpicture}%
+}
+\caption{Single-detector formulation. One model localizes each visible human head and directly predicts its helmet-wearing status without separate worker detection or rule-based helmet-to-person matching.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Task Definition and Annotation Protocol}
+For an input image $I$, a detector produces a set of predictions
+\begin{equation}
+D(I) = \{(b_k, c_k, s_k)\}_{k=1}^{N},
+\end{equation}
+where $b_k = (x_1, y_1, x_2, y_2)$ denotes a bounding box in original image coordinates, $c_k \in \{\texttt{helmeted\_head}, \texttt{unhelmeted\_head}\}$ is the predicted class label, and $s_k \in [0, 1]$ is the confidence score. Every visible human head in a selected construction-site image is annotated regardless of whether the person is a worker, visitor, or bystander; inferring employment role is outside the scope of the task. Because each head must be simultaneously localized and classified, the problem is strictly formulated as object detection rather than image classification.
+
+\begin{table}[!t]
+\centering
+\caption{Operational Classes and Annotation Rules for Visible Heads}
+\label{tab:classes}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{L{1.85cm} L{2.45cm} Y}
+\toprule
+\textbf{Class / Policy} & \textbf{Operational Definition} & \textbf{Annotation Rule} \\
+\midrule
+\texttt{helmeted\_head} & Visible human head wearing an identifiable construction safety helmet. & Draw one box covering the full head-and-helmet region from helmet crown to chin; exclude the neck where distinguishable. Do not box the helmet object alone. \\
+\addlinespace[3pt]
+\texttt{unhelmeted\_head} & Visible human head not wearing an identifiable construction safety helmet. & Draw one box from the top of the head to the chin, excluding the neck where distinguishable. Caps, hoods, beanies, bicycle helmets, and bump caps are not safety helmets. \\
+\addlinespace[3pt]
+Uncertain head \textit{(policy only)} & Helmet status cannot be judged reliably from the image. & Do not guess. Exclude the entire image if an ambiguous visible head would otherwise remain unlabeled. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:classes} summarizes the operational definitions and annotation rules. Specifically, a safety helmet carried in a hand or attached to a bag does not count as worn. A recognizable construction hardhat visibly seated on the head is labeled \texttt{helmeted\_head}; chin-strap fastening, certification standards, fit quality, and physical helmet damage are outside the scope of visual screening. Ordinary caps, hoods, beanies, baseball or bicycle helmets, bump caps, and welding masks or face shields without a visible safety helmet are treated as \texttt{unhelmeted\_head}. Partially occluded or image-border-truncated heads are annotated when helmet status remains unambiguous; otherwise, the image is excluded under the uncertainty policy. Completely hidden or out-of-frame heads are not labeled.
+
+In this study, ``single-detector'' means that one learned model takes an image and directly outputs both head bounding boxes and helmet-status classes. It does not imply a single computational layer: RT-DETR iteratively refines object queries across internal transformer decoder layers, yet still produces detections end-to-end within one model. RetinaNet and YOLO11 apply class-wise non-maximum suppression (NMS) during post-processing, whereas RT-DETR employs bipartite set prediction and is NMS-free.
+
+\section{Related Work}
+Early construction-helmet detection systems relied on multistage handcrafted computer vision pipelines: detecting a worker, cropping an approximate head region, extracting color, edge, or shape descriptors, and applying a classical classifier. For instance, Chen et al.~\cite{chen2016} combined Histogram of Oriented Gradients (HOG) for worker localization with color descriptors and Circular Hough Transform (CHT) features for helmet verification. While computationally lightweight, handcrafted pipelines are brittle under viewpoint shifts, harsh illumination, occlusion, and posture variation, motivating the transition to deep learning detectors reviewed by Liu et al.~\cite{liu2021}.
+
+Deep convolutional detectors learn hierarchical spatial representations and bounding-box regression directly from annotated imagery. Wu et al.~\cite{wu2019} introduced the GDUT-HWD benchmark (3,174 images) alongside SSD-RPA, a Single Shot MultiBox Detector enhanced with Reverse Progressive Attention for multi-scale feature fusion, reporting 83.89\% mAP at $512 \times 512$ resolution. Nath et al.~\cite{nath2020} evaluated three YOLOv3-based PPE strategies on Pictor-v3, reporting 72.3\% mAP at 11 FPS on a laptop for their best direct-detection pipeline and 63.1\% mAP at 13 FPS for their fastest variant. Wang et al.~\cite{wang2021} benchmarked eight YOLO variants on the 1,330-image CHV dataset, with YOLOv5x reaching 86.55\% mAP and YOLOv5s achieving 52 FPS on their GPU testbed. Because these studies differ in datasets, label definitions, input resolutions, and evaluation protocols, their figures provide contextual background rather than directly comparable baselines.
+
+SHEL5K~\cite{otgonbold2022} is particularly aligned with our formulation because it explicitly distinguishes \texttt{head with helmet} from \texttt{head} alongside \texttt{helmet}, \texttt{person}, and \texttt{face} labels. On the architectural side, DETR~\cite{carion2020} reframed object detection as end-to-end set prediction via learned object queries and Hungarian bipartite matching. Deformable DETR~\cite{zhu2021} addressed DETR's slow convergence and small-object limitations via sparse multi-scale deformable attention, and RT-DETR~\cite{zhao2024} adapted the paradigm for real-time inference using a convolutional backbone and an efficient hybrid encoder. Although D-FINE~\cite{peng2025} recently advanced DETR-family box-distribution refinement, RT-DETR is selected here due to its mature Ultralytics implementation that shares a consistent training workflow with YOLO11.
+
+A 2026 systematic review of 150 PPE-monitoring studies~\cite{barlybayev2026} highlighted that while YOLO-family detectors dominate the literature, metric reporting and external validation remain inconsistent: 67 of 150 studies (45\%) reported neither precision nor recall. To address these gaps, our protocol mandates per-class AP, precision, recall, F1, macro-F1, safety-critical unhelmeted-head recall, and strict separation of any external-domain test set from the primary test benchmark.
+
+\section{Dataset Selection and Preparation}
+All three models will be trained and evaluated on one fixed primary benchmark. SHEL5K~\cite{otgonbold2022} is selected as the primary dataset because its published annotations include the two required head-level categories. The SHEL5K article reports 16,048 \texttt{head with helmet} boxes and 6,120 \texttt{head} boxes---22,168 candidate head annotations prior to quality control---yielding an approximate $2.62{:}1$ class imbalance favoring helmeted heads. Consequently, per-class metrics are mandatory.
+
+A minor published count discrepancy is documented transparently rather than omitted: the six class totals in the SHEL5K paper sum to 75,570 annotations~\cite{otgonbold2022}, whereas the Mendeley Data Version~4 record reports 75,578~\cite{gochoo2022}. Downloaded files will be audited directly prior to splitting and exact verified counts will be reported. Mendeley lists SHEL5K under CC BY 4.0 and cites Kaggle's Hard Hat Detection dataset as its image source; upstream image licensing will be verified before redistributing any derived dataset.
+
+\begin{table}[!t]
+\centering
+\caption{Public Dataset Candidates and Their Role in This Study}
+\label{tab:datasets}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{L{1.55cm} L{2.7cm} Y}
+\toprule
+\textbf{Source} & \textbf{Published Scope} & \textbf{Experimental Role} \\
+\midrule
+SHEL5K~\cite{otgonbold2022} & 5,000 images; 16,048 \texttt{head with helmet} and 6,120 \texttt{head} boxes. & \textbf{Primary benchmark.} Map only the two head classes; never substitute helmet-only or person boxes. \\
+\addlinespace[3pt]
+GDUT-HWD~\cite{wu2019} & 3,174 images; 18,893 instances in 5 classes (blue, white, yellow, red, none). & \textbf{Optional external test.} Re-annotate a randomly sampled test subset to the full-head convention before scoring. \\
+\addlinespace[3pt]
+SHWD~\cite{shwd,scuthead} & 7,581 images; positive \texttt{hat} and negative \texttt{person}; some negatives from SCUT-HEAD. & \textbf{Excluded from training.} Consider only as a separate external test after re-annotation, source-bias audit, and license check. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:datasets} summarizes the candidate public datasets. GDUT-HWD~\cite{wu2019} provides a 1,587-image test partition, but its color-coded helmet classes do not guarantee full-head box geometry. If included as an external domain test, 250 images will be sampled randomly from its test partition with a fixed seed and fully re-annotated to our two head classes, expanding by the same predeclared random procedure until at least 100 \texttt{unhelmeted\_head} instances are collected (or the partition is exhausted), with any duplicates against SHEL5K replaced before model predictions are inspected. SHWD~\cite{shwd} mixes positive \texttt{hat} labels with negative \texttt{person} labels partly drawn from SCUT-HEAD~\cite{scuthead} (which contains university classroom imagery and is restricted to academic research), introducing potential source--class correlation; thus SHWD is excluded from the primary benchmark.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.38cm,
+    stepbox/.style={rectangle, rounded corners=3pt, draw=black!75, thick, fill=gray!8, minimum width=1.9cm, minimum height=1.25cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=1.8mm]}, thick, draw=black!75}
+]
+\node[stepbox] (s1) {\textbf{Source Audit}\\[2pt]SHEL5K primary;\\external separate};
+\node[stepbox, right=of s1] (s2) {\textbf{Label Mapping}\\[2pt]2 head classes;\\box verification};
+\node[stepbox, right=of s2] (s3) {\textbf{Quality Control}\\[2pt]Exact/pHash dedup;\\uncertain audit};
+\node[stepbox, right=of s3] (s4) {\textbf{Grouped Split}\\[2pt]70/15/15 stratified;\\locked test set};
+\node[stepbox, right=of s4] (s5) {\textbf{Export}\\[2pt]Master COCO JSON\\\& YOLO adapters};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\end{tikzpicture}%
+}
+\caption{Dataset preparation and quality-control pipeline. All three detectors consume the identical images, annotations, and locked split.}
+\label{fig:dataprep}
+\end{figure}
+
+\subsection{Annotation Quality Control and Data Splitting}
+As illustrated in Fig.~\ref{fig:dataprep}, every image retains a unique source identifier and master annotations are stored in COCO JSON format. Only SHEL5K's \texttt{head with helmet} and \texttt{head} labels are mapped to the target classes. Quality control enforces five checks:
+\begin{enumerate}
+\item \textbf{Exact and near-duplicate control:} Exact duplicate files are removed via cryptographic file hashes (SHA-256). A 64-bit perceptual hash flags visually similar image pairs with Hamming distance $\le 8$; confirmed burst or near-duplicate frames are assigned to the same split group rather than silently dropped, preventing data leakage across splits.
+\item \textbf{Geometric validity:} Every box must satisfy $0 \le x_1 < x_2 \le W$, $0 \le y_1 < y_2 \le H$, strictly positive area, and plausible aspect ratios.
+\item \textbf{Coverage and cross-class overlap:} Missing visible heads are added during review; overlapping boxes assigning both classes to the same physical head are adjudicated so each head has a single ground-truth status. SHEL5K's \texttt{person} boxes serve as a secondary containment check where available.
+\item \textbf{Uncertain-head exclusion:} Unresolved ambiguous heads are not deleted while their pixels remain visible (which would teach the model to treat real heads as background or penalize valid predictions as false positives). Instead, images containing unresolved visible heads are excluded and the excluded count and proportion are logged.
+\item \textbf{Grouped stratified splitting:} Cleaned images are partitioned into a grouped, approximately class-stratified 70\%/15\%/15\% train/validation/test split using each image's class-presence pattern (\texttt{helmeted\_head} only, \texttt{unhelmeted\_head} only, both, or neither) while keeping near-duplicate groups intact. The split is saved once and the test set remains locked until final evaluation.
+\end{enumerate}
+
+\section{Proposed Object Detection Architectures}
+To establish a principled comparison across major object detection paradigms, we review three representative architectures within each family---conventional CNN-based detectors, modern YOLO detectors, and Transformer-based detectors---before justifying the three models selected for implementation. All published COCO figures cited in Tables~\ref{tab:cnn_comp}--\ref{tab:trans_comp} are reference values reproduced from cited papers or official documentation under differing hardware, resolutions, and schedules; they provide context for candidate selection rather than expected performance on SHEL5K.
+
+\subsection{CNN-Based Object Detectors}
+CNN-based detectors extract hierarchical spatial features via convolutional backbones and are broadly divided into two-stage and one-stage designs:
+\begin{itemize}
+\item \textbf{Faster R-CNN~\cite{ren2015}:} A two-stage detector whose Region Proposal Network (RPN) generates foreground candidate regions that are subsequently pooled, classified, and refined. With a ResNet-50-FPN V2 backbone, TorchVision reports 46.7 box mAP on COCO val2017 with 43.7M parameters and 280.37 GFLOPs~\cite{tv_models}. While accurate, the two-stage proposal and per-region head incur substantial computational overhead.
+\item \textbf{SSD (Single Shot MultiBox Detector)~\cite{liu2016}:} A one-stage detector predicting class scores and offsets over default anchor boxes across multiple feature-map resolutions in a single forward pass. Classic SSD300 with VGG16 achieves 25.1 COCO box mAP (35.6M parameters, 34.86 GFLOPs)~\cite{tv_models}, trailing modern pyramid-based detectors on small objects.
+\item \textbf{RetinaNet~\cite{lin2017focal}:} A one-stage dense detector pairing a ResNet-50~\cite{he2016} backbone and Feature Pyramid Network (FPN, levels P3--P7)~\cite{lin2017fpn} with Focal Loss to down-weight abundant easy background anchors. TorchVision reports 41.5 COCO box mAP for RetinaNet ResNet-50-FPN V2 (38.2M parameters, 152.24 GFLOPs)~\cite{tv_models}.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\caption{CNN-Based Detector Candidate Comparison (Published COCO val2017 Reference Values)}
+\label{tab:cnn_comp}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{L{2.2cm} L{1.2cm} Y C{0.85cm} C{0.9cm}}
+\toprule
+\textbf{Architecture} & \textbf{Design} & \textbf{Key Mechanism} & \textbf{mAP} & \textbf{Params / GFLOPs} \\
+\midrule
+Faster R-CNN R50-FPN V2 & Two-stage & RPN + RoI classification \& box refinement; FPN & 46.7 & 43.7M / 280.4 \\
+SSD300 VGG16 & One-stage & Default boxes on multi-scale maps & 25.1 & 35.6M / 34.9 \\
+RetinaNet R50-FPN V2 & One-stage & FPN + dense anchors + Focal Loss & 41.5 & 38.2M / 152.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{CNN Selection (RetinaNet-R50-FPN from Scratch):} Although Faster R-CNN R50-FPN V2 achieves the highest COCO mAP in Table~\ref{tab:cnn_comp}, its two-stage RPN and per-region classification pipeline nearly doubles GFLOPs relative to RetinaNet. We therefore select TorchVision's original \texttt{retinanet\_resnet50\_fpn} builder (34.0M base parameters) as our conventional one-stage CNN baseline~\cite{tv_retinanet,tv_retinanet_src}. It is instantiated with \texttt{weights=None}, \texttt{weights\_backbone=None}, \texttt{num\_classes=3} (0: background, 1: \texttt{helmeted\_head}, 2: \texttt{unhelmeted\_head}), and \texttt{trainable\_backbone\_layers=5}. Explicitly setting \texttt{weights\_backbone=None} prevents silent loading of ImageNet weights and ensures ordinary \texttt{BatchNorm2d} layers update running statistics throughout all five trainable backbone stages. Training from scratch tests whether a conventional CNN can converge effectively on SHEL5K without external pretraining~\cite{he2019}. Note that Focal Loss addresses foreground--background imbalance rather than the $2.62{:}1$ imbalance between helmeted and unhelmeted heads.
+
+\subsection{YOLO-Based Object Detectors}
+Modern YOLO detectors follow a backbone--neck--head design optimized for real-time multi-scale inference:
+\begin{itemize}
+\item \textbf{YOLOv8s~\cite{ultralytics_v8_v11}:} Introduces an anchor-free decoupled detection head and C2f blocks, reporting 44.9 COCO mAP@50--95 at $640\times640$.
+\item \textbf{YOLOv10s~\cite{ultralytics_v10_v11}:} Introduces consistent dual label assignments for NMS-free end-to-end inference and efficiency-driven architectural refinement, reporting 46.3 COCO mAP@50--95 at $640\times640$.
+\item \textbf{YOLO11s~\cite{ultralytics_yolo11}:} Replaces C2f with C3k2 convolutional blocks, retains Spatial Pyramid Pooling-Fast (SPPF), adds a C2PSA spatial-attention module, and employs depthwise-separable convolutions in the anchor-free decoupled classification head alongside Distribution Focal Loss (DFL)~\cite{li2020}, reporting 47.0 COCO mAP@50--95 at $640\times640$.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\caption{YOLO Family Small-Variant Comparison (COCO val2017 at $640\times640$)}
+\label{tab:yolo_comp}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{L{1.55cm} Y C{1.4cm}}
+\toprule
+\textbf{Model} & \textbf{Representative Architectural Feature} & \textbf{COCO mAP@50--95} \\
+\midrule
+YOLOv8s & Anchor-free decoupled head; C2f blocks & 44.9 \\
+YOLOv10s & Consistent dual assignments; NMS-free design & 46.3 \\
+\textbf{YOLO11s} & \textbf{C3k2 blocks; C2PSA attention; anchor-free + DFL} & \textbf{47.0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Published YOLO11 Scale Benchmarks on COCO at $640\times640$~\cite{ultralytics_yolo11}}
+\label{tab:yolo11_scales}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lccc}
+\toprule
+\textbf{YOLO11 Variant} & \textbf{Parameters} & \textbf{GFLOPs} & \textbf{COCO mAP@50--95} \\
+\midrule
+YOLO11n & 2.6M & 6.5 & 39.5 \\
+\textbf{YOLO11s (selected)} & \textbf{9.4M} & \textbf{21.6} & \textbf{47.0} \\
+YOLO11m & 20.1M & 68.1 & 51.5 \\
+YOLO11l & 25.3M & 87.2 & 53.4 \\
+YOLO11x & 56.9M & 195.3 & 54.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{YOLO Selection (YOLO11s, COCO Pretrained):} Tables~\ref{tab:yolo_comp} and~\ref{tab:yolo11_scales} motivate selecting \textbf{YOLO11s} fine-tuned from official COCO weights~\cite{lin2014coco,ultralytics_yolo11}. YOLO11s offers a balanced accuracy--compute trade-off (9.4M parameters, 21.6 GFLOPs), substantially outperforming YOLO11n while avoiding the heavier compute of YOLO11m/l/x. Although Ultralytics introduced YOLO26 in January 2026~\cite{ultralytics_yolo26}, YOLO11 is retained as the targeted generation for this study.
+
+\subsection{Transformer-Based Object Detectors}
+Transformer-based detectors leverage self- and cross-attention to model global spatial context and formulate detection as set prediction:
+\begin{itemize}
+\item \textbf{DETR (ResNet-50)~\cite{carion2020}:} Pairs a CNN backbone with a global Transformer encoder--decoder, learned object queries, and Hungarian bipartite matching. It eliminates anchors and NMS but requires long schedules (500 epochs for 42.0 COCO AP) and struggles with small objects.
+\item \textbf{Deformable DETR~\cite{zhu2021}:} Replaces dense global attention with sparse multi-scale deformable attention around learned reference points, improving small-object detection and converging in $10\times$ fewer epochs than original DETR.
+\item \textbf{RT-DETR~\cite{zhao2024,ultralytics_rtdetr}:} Adapts DETR for real-time detection by decoupling intra-scale interaction (AIFI) and cross-scale feature fusion (CCFM) within an efficient hybrid encoder, followed by IoU-aware query selection and a 300-query NMS-free transformer decoder. The original paper reports 53.1 AP at 108 FPS (RT-DETR-R50) and 54.3 AP at 74 FPS (RT-DETR-R101) on an NVIDIA T4 GPU~\cite{zhao2024}.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\caption{Transformer-Based Detector Candidate Comparison (Published COCO Reference Values)}
+\label{tab:trans_comp}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{L{1.85cm} Y L{2.15cm}}
+\toprule
+\textbf{Architecture} & \textbf{Main Mechanism} & \textbf{Reference / Note} \\
+\midrule
+DETR (R50) & Global encoder--decoder + bipartite matching & 42.0 AP; 500-epoch schedule \\
+Deformable DETR & Sparse multi-scale deformable attention & $10\times$ fewer epochs; improved small objects \\
+\textbf{RT-DETR-L} & \textbf{HGNetv2-L + hybrid encoder (AIFI/CCFM) + 300 queries} & \textbf{53.0 AP; 114 FPS (T4); NMS-free} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Transformer Selection (RT-DETR-L, COCO Pretrained):} We select Ultralytics' \textbf{RT-DETR-L} checkpoint (HGNetv2-L convolutional backbone, $\approx$32.0M parameters, 110 GFLOPs at $640\times640$, 53.0 COCO AP, 114 FPS on T4)~\cite{ultralytics_rtdetr} fine-tuned from COCO weights. Because of its convolutional backbone, RT-DETR-L is accurately characterized as a \emph{hybrid CNN-transformer} detector. Its 300-query decoder caps predictions at 300 objects per image without NMS. Because the Ultralytics trainer notes potential NaNs or bipartite-matching errors under automatic mixed precision (AMP) and non-deterministic CUDA backward passes in deformable-attention grid sampling~\cite{ultralytics_rtdetr_src}, all primary runs use full precision (\texttt{amp=False}) and RT-DETR uses \texttt{deterministic=False} on CUDA with fixed random seeds.
+
+\subsection{Cross-Family Architectural Comparison}
+Fig.~\ref{fig:arch} contrasts the forward paths of the three selected detectors, and Table~\ref{tab:arch_summary} summarizes their frameworks, parameter scales, prediction mechanisms, post-processing, training objectives, and initialization settings.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    stage/.style={rectangle, rounded corners=3pt, draw=black!75, thick, minimum width=2.85cm, minimum height=1.05cm, align=center, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!80},
+    rowlbl/.style={font=\footnotesize\bfseries, anchor=west}
+]
+% Row A: RetinaNet
+\node[rowlbl] (la) at (0, 0.85) {A. RetinaNet-R50-FPN (Random Initialization)};
+\node[stage, fill=blue!7] (a1) at (1.45, 0) {\textbf{Input}\\$640\times640$};
+\node[stage, fill=blue!7, right=of a1] (a2) {\textbf{ResNet-50}\\CNN backbone};
+\node[stage, fill=blue!7, right=of a2] (a3) {\textbf{FPN}\\P3--P7 multi-scale};
+\node[stage, fill=blue!7, right=of a3] (a4) {\textbf{Detection Head}\\Dense anchors + Focal Loss};
+\node[stage, fill=blue!7, right=of a4] (a5) {\textbf{Post-Process}\\Class-wise NMS};
+\draw[arrow] (a1)--(a2); \draw[arrow] (a2)--(a3); \draw[arrow] (a3)--(a4); \draw[arrow] (a4)--(a5);
+
+% Row B: YOLO11s
+\node[rowlbl] (lb) at (0, -1.05) {B. YOLO11s (COCO Transfer Learning)};
+\node[stage, fill=orange!10] (b1) at (1.45, -1.9) {\textbf{Input}\\$640\times640$};
+\node[stage, fill=orange!10, right=of b1] (b2) {\textbf{YOLO11 Backbone}\\C3k2 + SPPF + C2PSA};
+\node[stage, fill=orange!10, right=of b2] (b3) {\textbf{Feature Neck}\\Top-down / bottom-up};
+\node[stage, fill=orange!10, right=of b3] (b4) {\textbf{Detection Head}\\Anchor-free P3/P4/P5 + DFL};
+\node[stage, fill=orange!10, right=of b4] (b5) {\textbf{Post-Process}\\Class-wise NMS};
+\draw[arrow] (b1)--(b2); \draw[arrow] (b2)--(b3); \draw[arrow] (b3)--(b4); \draw[arrow] (b4)--(b5);
+
+% Row C: RT-DETR-L
+\node[rowlbl] (lc) at (0, -2.95) {C. RT-DETR-L (COCO Transfer Learning)};
+\node[stage, fill=violet!10] (c1) at (1.45, -3.8) {\textbf{Input}\\$640\times640$};
+\node[stage, fill=violet!10, right=of c1] (c2) {\textbf{HGNetv2-L}\\CNN feature backbone};
+\node[stage, fill=violet!10, right=of c2] (c3) {\textbf{Hybrid Encoder}\\AIFI + CCFM fusion};
+\node[stage, fill=violet!10, right=of c3] (c4) {\textbf{Query Decoder}\\300 queries; iterative ref.};
+\node[stage, fill=violet!10, right=of c4] (c5) {\textbf{Output}\\Set prediction; NMS-free};
+\draw[arrow] (c1)--(c2); \draw[arrow] (c2)--(c3); \draw[arrow] (c3)--(c4); \draw[arrow] (c4)--(c5);
+\end{tikzpicture}
+\caption{Simplified forward paths of the three selected detectors: (A) RetinaNet-R50-FPN trained from random initialization, (B) COCO-pretrained YOLO11s, and (C) COCO-pretrained RT-DETR-L.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Architectural Differences and Initialization Settings of the Three Selected Detectors (Base Parameter Counts; Final Two-Class Counts Measured Directly)}
+\label{tab:arch_summary}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{L{3.2cm} Y Y Y}
+\toprule
+\textbf{Property} & \textbf{RetinaNet-R50-FPN} & \textbf{YOLO11s} & \textbf{RT-DETR-L} \\
+\midrule
+Framework & TorchVision & Ultralytics & Ultralytics \\
+Main Family & One-stage CNN & One-stage CNN & Hybrid CNN-Transformer \\
+Published Base Params & 34.0M & 9.4M & 32.0M \\
+Feature Path & ResNet-50 + FPN (P3--P7) & C3k2 + SPPF + C2PSA; PAN neck & HGNetv2-L + AIFI + CCFM \\
+Prediction Mechanism & Dense, anchor-based & Dense, anchor-free (P3/P4/P5) & 300 object queries; set prediction \\
+Post-Processing & Class-wise NMS & Class-wise NMS & NMS-free \\
+Training Objective & Focal classification + box regression & Classification + box losses incl. DFL & Bipartite set matching + cls/box losses \\
+Initial Weights & Random (\texttt{weights=None}) & COCO Pretrained & COCO Pretrained \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Implementation and Evaluation Protocol}
+\subsection{Shared Data Representation and Preprocessing}
+All three detectors use the exact same images, annotations, and train/validation/test partitions. Master COCO annotations assign category ID~1 to \texttt{helmeted\_head} and ID~2 to \texttt{unhelmeted\_head}. TorchVision consumes these IDs directly (reserving 0 for background), while Ultralytics consumes zero-based IDs (0 and 1). Every model's predictions are mapped back to the master COCO IDs and un-letterboxed to original image coordinates prior to evaluation. Visual overlay verification is performed after every format conversion.
+
+All inputs are letterbox-resized to $640 \times 640$ preserving aspect ratio with constant RGB padding $(114, 114, 114)$ and OpenCV \texttt{INTER\_LINEAR} interpolation. TorchVision's \texttt{min\_size} and \texttt{max\_size} are fixed to 640, and Ultralytics uses \texttt{imgsz=640} with \texttt{rect=False} for validation and testing so all models see identical pixel geometry (while retaining framework-specific channel normalization). Resized head-box size percentiles are inspected on the training split to assess small-object prevalence and compare against RetinaNet's default base anchor sizes ($32, 64, 128, 256, 512$~px).
+
+Training augmentations are deliberately modest and harmonized across frameworks: random horizontal flips ($p=0.5$), limited scale and translation jitter, and mild brightness/contrast adjustments. Vertical flips are excluded since site cameras do not capture inverted heads. Framework-specific defaults not shared across all three pipelines---including HSV jitter, mosaic, mixup, perspective warp, copy-paste, and random erasing---are explicitly disabled and logged.
+
+\subsection{Training Protocol}
+Each detector runs a single predeclared configuration with no test-set tuning or open-ended hyperparameter search. Training runs for up to 200 epochs with per-epoch validation and early-stopping patience of 40 epochs. The selected checkpoint is strictly the epoch achieving the highest validation \texttt{mAP@50--95} measured by the unified COCO evaluator rather than framework-specific fitness heuristics. Optimizer, learning rate schedule, batch size, stopping epoch, and wall-clock training time are recorded; if RetinaNet is still improving at epoch 200, this will be documented as potential under-convergence.
+
+All primary runs disable AMP (\texttt{amp=False}) for numerical consistency and to prevent RT-DETR AMP instability~\cite{ultralytics_rtdetr_src}. Where compute allows, three independent random seeds are executed; single-seed runs are labeled exploratory. All software, CUDA, driver, and checkpoint versions are logged.
+
+\subsection{Evaluation Metrics, Thresholding, and Efficiency Profiling}
+All saved predictions are scored with \texttt{pycocotools.cocoeval.COCOeval} in bounding-box mode using the 101-point recall grid~\cite{lin2014coco,padilla2021,cocoeval_src}. The primary metric is \texttt{mAP@50--95} (IoU thresholds $0.50{:}0.05{:}0.95$), accompanied by \texttt{mAP@50}, \texttt{AP\textsubscript{small}} (box area $<32^2$ pixels), per-class \texttt{AP@50--95}, precision, recall, F1, and macro-F1.
+
+For mAP evaluation, predictions are retained down to confidence $0.001$ and capped at 300 detections per image (TorchVision: \texttt{score\_thresh=0.001}, \texttt{nms\_thresh=0.7}, \texttt{detections\_per\_img=300}; Ultralytics: \texttt{conf=0.001}, \texttt{iou=0.7}, \texttt{agnostic\_nms=False}, \texttt{max\_det=300}). The COCO evaluator's default detection limits \texttt{[1, 10, 100]} are updated to \texttt{[1, 10, 300]} to accommodate crowded construction scenes. Note that \texttt{iou=0.7} applies only to NMS-based detectors (RetinaNet, YOLO11s) and not to NMS-free RT-DETR.
+
+Precision, recall, and F1 use class-aware, one-to-one greedy matching at $\text{IoU} \ge 0.50$, where a class swap counts as a false positive for the predicted class and a false negative for the true class. Macro-F1 is the unweighted mean of the two class F1 scores. For each model, one global confidence threshold is selected on the validation set by maximizing macro-F1 over $[0.001, 0.999]$ (step $0.001$, breaking ties toward the higher threshold) and frozen prior to test evaluation. Additionally, a diagnostic $3\times3$ confusion matrix matches predictions in descending confidence order to the highest-IoU unmatched ground-truth box at $\text{IoU} \ge 0.50$ regardless of class, explicitly separating helmet-status swaps from missed heads and background false alarms.
+
+Uncertainty is quantified via a paired 1,000-resample image-level bootstrap estimating 95\% confidence intervals for \texttt{mAP@50--95}, \texttt{unhelmeted\_head} recall, and pairwise AP differences. Runtime efficiency is profiled at batch size~1 after 50 warm-up iterations and at least 300 CUDA-synchronized timed runs, reporting median and interquartile range (IQR) for model-only and end-to-end latency, $\text{FPS} = 1000 / \text{median end-to-end latency (ms)}$, exact two-class parameters, \texttt{fvcore} GFLOPs at $640\times640$ (1 FMA = 1 FLOP)~\cite{fvcore}, inference-only weight size (MB), peak GPU memory (GB), and training time.
+
+\section{Results to Complete After Training}
+Tables~\ref{tab:res_primary}--\ref{tab:res_cm} are pre-registered result templates to be populated strictly from the locked SHEL5K test set after training completes. Any re-annotated GDUT-HWD external-domain test results will be reported separately and never merged with SHEL5K scores or used for model selection.
+
+\begin{table*}[!t]
+\centering
+\caption{Primary SHEL5K Test-Set Detection Results Template (H = \texttt{helmeted\_head}, U = \texttt{unhelmeted\_head}, CI = 95\% Paired Image-Level Bootstrap Interval)}
+\label{tab:res_primary}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{L{2.8cm} C{1.4cm} C{2.3cm} C{1.3cm} C{2.1cm} Y C{1.5cm}}
+\toprule
+\textbf{Model} & \textbf{mAP@50} & \textbf{mAP@50--95 (95\% CI)} & \textbf{AP\textsubscript{small}} & \textbf{AP@50--95 (H / U)} & \textbf{Precision / Recall / F1 (H and U)} & \textbf{Val. Conf.} \\
+\midrule
+RetinaNet-R50-FPN (random init.) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
+YOLO11s (COCO) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
+RT-DETR-L (COCO) & --- & --- & --- & --- / --- & H: --- / --- / --- \newline U: --- / --- / --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Efficiency and Compute Measurements Template (\texttt{fvcore} GFLOPs at $640\times640$; Peak Memory at Batch Size 1; Median Model / End-to-End Latency)}
+\label{tab:res_eff}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{L{3.1cm} C{2.4cm} C{1.8cm} C{2.1cm} C{2.1cm} C{2.6cm} Y}
+\toprule
+\textbf{Model} & \textbf{Params / GFLOPs} & \textbf{Weights (MB)} & \textbf{Peak GPU Mem. (GB)} & \textbf{Training Time} & \textbf{Latency: Model / E2E (ms)} & \textbf{FPS} \\
+\midrule
+RetinaNet-R50-FPN & --- / --- & --- & --- & --- & --- / --- & --- \\
+YOLO11s & --- / --- & --- & --- & --- & --- / --- & --- \\
+RT-DETR-L & --- / --- & --- & --- & --- & --- / --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Diagnostic $3\times3$ Confusion Matrix Template (Per Model, $\text{IoU} \ge 0.50$, Validation-Selected Threshold; Bottom-Right Undefined)}
+\label{tab:res_cm}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\columnwidth}{L{2.35cm} C{1.7cm} C{1.95cm} Y}
+\toprule
+\textbf{Actual $\backslash$ Pred.} & \textbf{\texttt{helmeted\_head}} & \textbf{\texttt{unhelmeted\_head}} & \textbf{BG / Missed} \\
+\midrule
+\texttt{helmeted\_head} & --- & --- & --- \\
+\texttt{unhelmeted\_head} & --- & --- & --- \\
+Background / FA & --- & --- & N/A \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations and Practical Considerations}
+Several methodological constraints govern interpretation of future results. First, SHEL5K may not capture every camera angle, climate, or regional PPE standard. Second, because initialization (random vs.\ COCO) and parameter scale (9.4M vs.\ 34.0M vs.\ 32.0M) vary across models, observed differences reflect end-to-end practical training workflows rather than pure architectural superiority. Third, resizing to $640\times640$ may attenuate fine features on distant heads, while excluding images with ambiguous heads may under-represent severely crowded scenes. Fourth, single-frame detection does not perform multi-frame worker tracking and cannot verify helmet fit, certification, structural integrity, or chin-strap fastening. Finally, operational deployment requires site-specific validation, human oversight, privacy safeguards, verification of upstream image rights~\cite{gochoo2022}, and compliance with Ultralytics AGPL-3.0 or Enterprise licensing~\cite{ultralytics_license}.
+
+\section{Conclusion}
+This paper defines a rigorous, reproducible head-level safety helmet detection study comparing RetinaNet-R50-FPN (randomly initialized one-stage CNN), YOLO11s (COCO-pretrained modern YOLO), and RT-DETR-L (COCO-pretrained hybrid CNN-transformer) on SHEL5K. By unifying full-head annotation rules, leakage-safe grouped splitting, identical letterbox geometry, harmonized augmentations, a common COCO evaluation protocol with validation-frozen thresholding, paired bootstrap uncertainty intervals, and standardized efficiency profiling, the design enables transparent, safety-relevant comparison across detection paradigms.
+
+\begin{thebibliography}{35}
+
+\bibitem{liu2021}
+W.~Liu, Q.~Meng, Z.~Li, and X.~Hu, ``Applications of computer vision in monitoring the unsafe behavior of construction workers: Current status and challenges,'' \emph{Buildings}, vol.~11, no.~9, art.~409, 2021.
+
+\bibitem{barlybayev2026}
+A.~Barlybayev \emph{et~al.}, ``Systematic review of computer-vision technologies for personal protective equipment compliance monitoring,'' \emph{Computers}, vol.~15, no.~6, art.~388, 2026.
+
+\bibitem{chen2016}
+L.~Chen \emph{et~al.}, ``Automatic detection of helmet uses for construction safety,'' in \emph{Proc. IEEE/WIC/ACM Int. Conf. Web Intelligence Workshops}, 2016, pp.~135--142.
+
+\bibitem{wu2019}
+J.~Wu, N.~Cai, W.~Chen, H.~Wang, and G.~Wang, ``Automatic detection of hardhats worn by construction personnel: A deep learning approach and benchmark dataset,'' \emph{Automation in Construction}, vol.~106, art.~102894, 2019.
+
+\bibitem{nath2020}
+N.~D. Nath, A.~H. Behzadan, and S.~G. Paal, ``Deep learning for site safety: Real-time detection of personal protective equipment,'' \emph{Automation in Construction}, vol.~112, art.~103085, 2020.
+
+\bibitem{wang2021}
+Z.~Wang, Y.~Wu, L.~Yang, A.~Thirunavukarasu, C.~Evison, and Y.~Zhao, ``Fast personal protective equipment detection for real construction sites using deep learning approaches,'' \emph{Sensors}, vol.~21, no.~10, art.~3478, 2021.
+
+\bibitem{otgonbold2022}
+M.-E. Otgonbold \emph{et~al.}, ``SHEL5K: An extended dataset and benchmarking for safety helmet detection,'' \emph{Sensors}, vol.~22, no.~6, art.~2315, 2022.
+
+\bibitem{carion2020}
+N.~Carion \emph{et~al.}, ``End-to-end object detection with transformers,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2020, pp.~213--229.
+
+\bibitem{zhu2021}
+X.~Zhu, W.~Su, L.~Lu, B.~Li, X.~Wang, and J.~Dai, ``Deformable DETR: Deformable transformers for end-to-end object detection,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+
+\bibitem{zhao2024}
+Y.~Zhao \emph{et~al.}, ``DETRs beat YOLOs on real-time object detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2024.
+
+\bibitem{peng2025}
+Y.~Peng \emph{et~al.}, ``D-FINE: Redefine regression task in DETRs as fine-grained distribution refinement,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+
+\bibitem{shwd}
+njvisionpower, ``Safety-Helmet-Wearing-Dataset (SHWD),'' GitHub repository. [Online]. Available: \url{https://github.com/njvisionpower/Safety-Helmet-Wearing-Dataset} (accessed Dec.~20, 2026).
+
+\bibitem{scuthead}
+HCIILAB, ``SCUT-HEAD Dataset Release.'' [Online]. Available: \url{https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release} (accessed Dec.~20, 2026).
+
+\bibitem{gochoo2022}
+M.~Gochoo, ``Safety helmet detection with extended labels 5K images (SHEL5K),'' Mendeley Data, Version~4, 2022, doi: 10.17632/9rcv8mm682.4.
+
+\bibitem{ren2015}
+S.~Ren, K.~He, R.~Girshick, and J.~Sun, ``Faster R-CNN: Towards real-time object detection with region proposal networks,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~28, 2015.
+
+\bibitem{liu2016}
+W.~Liu \emph{et~al.}, ``SSD: Single shot MultiBox detector,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2016, pp.~21--37.
+
+\bibitem{lin2017focal}
+T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll{\'a}r, ``Focal loss for dense object detection,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017, pp.~2980--2988.
+
+\bibitem{he2016}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~770--778.
+
+\bibitem{lin2017fpn}
+T.-Y. Lin, P.~Doll{\'a}r, R.~Girshick, K.~He, B.~Hariharan, and S.~Belongie, ``Feature pyramid networks for object detection,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2017, pp.~936--944.
+
+\bibitem{tv_models}
+TorchVision, ``Models and pre-trained weights---Object detection.'' [Online]. Available: \url{https://pytorch.org/vision/stable/models.html} (accessed Dec.~20, 2026).
+
+\bibitem{tv_retinanet}
+TorchVision, ``\texttt{retinanet\_resnet50\_fpn}: Model documentation,'' v0.25. [Online]. Available: \url{https://docs.pytorch.org/vision/0.25/models/generated/torchvision.models.detection.retinanet_resnet50_fpn.html} (accessed Dec.~20, 2026).
+
+\bibitem{tv_retinanet_src}
+PyTorch, ``TorchVision RetinaNet model builder source code,'' v0.25.0. [Online]. Available: \url{https://github.com/pytorch/vision/blob/v0.25.0/torchvision/models/detection/retinanet.py} (accessed Dec.~20, 2026).
+
+\bibitem{he2019}
+K.~He, R.~Girshick, and P.~Doll{\'a}r, ``Rethinking ImageNet pre-training,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, pp.~4918--4927.
+
+\bibitem{li2020}
+X.~Li \emph{et~al.}, ``Generalized focal loss: Learning qualified and distributed bounding boxes for dense object detection,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~33, 2020, pp.~21002--21012.
+
+\bibitem{ultralytics_v8_v11}
+Ultralytics, ``YOLOv8 vs.\ YOLO11: A comprehensive technical comparison.'' [Online]. Available: \url{https://docs.ultralytics.com/compare/yolov8-vs-yolo11/} (accessed Dec.~20, 2026).
+
+\bibitem{ultralytics_v10_v11}
+Ultralytics, ``YOLOv10 vs.\ YOLO11: A comprehensive technical comparison.'' [Online]. Available: \url{https://docs.ultralytics.com/compare/yolov10-vs-yolo11/} (accessed Dec.~20, 2026).
+
+\bibitem{ultralytics_yolo11}
+Ultralytics, ``YOLO11: Models, benchmarks and usage examples.'' [Online]. Available: \url{https://docs.ultralytics.com/models/yolo11/} (accessed Dec.~20, 2026).
+
+\bibitem{lin2014coco}
+T.-Y. Lin \emph{et~al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2014, pp.~740--755.
+
+\bibitem{ultralytics_yolo26}
+Ultralytics, ``YOLO26: Models, benchmarks and usage examples.'' [Online]. Available: \url{https://docs.ultralytics.com/models/yolo26/} (accessed Dec.~20, 2026).
+
+\bibitem{ultralytics_rtdetr}
+Ultralytics, ``RT-DETR: Real-time detection transformer.'' [Online]. Available: \url{https://docs.ultralytics.com/models/rtdetr/} (accessed Dec.~20, 2026).
+
+\bibitem{ultralytics_rtdetr_src}
+Ultralytics, ``RT-DETR trainer source code.'' [Online]. Available: \url{https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/rtdetr/train.py} (accessed Dec.~20, 2026).
+
+\bibitem{padilla2021}
+R.~Padilla, W.~L. Passos, T.~L.~B. Dias, S.~L. Netto, and E.~A.~B. da~Silva, ``A comparative analysis of object detection metrics with a companion open-source toolkit,'' \emph{Electronics}, vol.~10, no.~3, art.~279, 2021.
+
+\bibitem{cocoeval_src}
+COCO Consortium, ``\texttt{pycocotools.cocoeval.COCOeval} source code.'' [Online]. Available: \url{https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py} (accessed Dec.~20, 2026).
+
+\bibitem{fvcore}
+Facebook Research, ``\texttt{fvcore}: FlopCountAnalysis.'' [Online]. Available: \url{https://github.com/facebookresearch/fvcore} (accessed Dec.~20, 2026).
+
+\bibitem{ultralytics_license}
+Ultralytics, ``Licensing.'' [Online]. Available: \url{https://www.ultralytics.com/license} (accessed Dec.~20, 2026).
+
+\end{thebibliography}
+
+\end{document}
