@@ -4,4 +4,15 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fvcore>=0.1.5.post20221221",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pycocotools>=2.0.11",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+    "ultralytics>=8.4.250",
+]

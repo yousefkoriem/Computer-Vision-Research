@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 16:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 16:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -305,9 +305,66 @@ Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@dima=\skip57
 \bigstrutjot=\dimen195
 )
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
-Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count286
+)
+\MT@toks=\toks28
+\MT@tempbox=\box57
+\MT@count=\count287
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks29
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen196
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count288
 
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip58
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/sttools\flushend.sty
+
+LaTeX Warning: You have requested release `2025/06/01' of LaTeX,
+               but only release `2023-11-01' is available.
+
+Package: flushend 2026/11/18 v4.4 Balancing columns in twocolumn mode (ST)
+\flushend@@lastskip@a=\skip59
+\flushend@@lastskip@b=\skip60
+\flushend@@lastnode=\count289
+\var@@loop@iter=\count290
+\var@@temp@spread=\dimen197
+\var@@temp@a=\dimen198
+\var@@temp@loop=\dimen199
+\flushend@@page@rule=\dimen256
+\flushend@@varbox@lastpage=\box58
+\flushend@@varbox@a=\box59
+\flushend@@varbox@c=\box60
+\flushend@@tempbox@a=\box61
+\flushend@@tempbox@c=\box62
+\flushend@@floatbox=\box63
+\@viper=\box64
+\hold@viper=\box65
+\atColsBreak=\toks30
+\atColsEnd=\toks31
+\oldbreak@skip=\dimen257
+) (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 )
@@ -360,27 +417,20 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count286
+\c@section@level=\count291
 )
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
-Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count287
-)
-\@linkdim=\dimen196
-\Hy@linkcounter=\count288
-\Hy@pagecounter=\count289
-
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+\@linkdim=\dimen258
+\Hy@linkcounter=\count292
+\Hy@pagecounter=\count293
+ (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count290
-
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+\Hy@SavedSpaceFactor=\count294
+ (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -392,14 +442,14 @@ Package hyperref Info: Plain pages OFF on input line 4196.
 Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count291
+\c@Hy@tempcnt=\count295
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen197
+\XeTeXLinkMargin=\dimen259
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -409,9 +459,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count292
-\Field@Width=\dimen198
-\Fld@charsize=\dimen199
+\Fld@menulength=\count296
+\Field@Width=\dimen260
+\Fld@charsize=\dimen261
 Package hyperref Info: Hyper figures OFF on input line 6065.
 Package hyperref Info: Link nesting OFF on input line 6070.
 Package hyperref Info: Hyper index ON on input line 6073.
@@ -424,9 +474,9 @@ Package hyperref Info: PDF/A mode OFF on input line 6095.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count293
-\c@Item=\count294
-\c@Hfootnote=\count295
+\Hy@abspage=\count297
+\c@Item=\count298
+\c@Hfootnote=\count299
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
@@ -437,8 +487,8 @@ Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
 )
-\Fld@listcount=\count296
-\c@bookmark@seq@number=\count297
+\Fld@listcount=\count300
+\c@bookmark@seq@number=\count301
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
 echeck.sty
@@ -451,7 +501,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip58
+\Hy@SectionHShift=\skip61
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
 sty
@@ -460,13 +510,13 @@ sty
 y
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
 -common.tex
-\pgfutil@everybye=\toks28
-\pgfutil@tempdima=\dimen256
-\pgfutil@tempdimb=\dimen257
+\pgfutil@everybye=\toks32
+\pgfutil@tempdima=\dimen262
+\pgfutil@tempdimb=\dimen263
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
 -latex.def
-\pgfutil@abb=\box57
+\pgfutil@abb=\box66
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
 code.tex
@@ -485,33 +535,33 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
 .code.tex
-\pgfkeys@pathtoks=\toks29
-\pgfkeys@temptoks=\toks30
+\pgfkeys@pathtoks=\toks33
+\pgfkeys@temptoks=\toks34
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
 libraryfiltered.code.tex
-\pgfkeys@tmptoks=\toks31
+\pgfkeys@tmptoks=\toks35
 ))
-\pgf@x=\dimen258
-\pgf@y=\dimen259
-\pgf@xa=\dimen260
-\pgf@ya=\dimen261
-\pgf@xb=\dimen262
-\pgf@yb=\dimen263
-\pgf@xc=\dimen264
-\pgf@yc=\dimen265
-\pgf@xd=\dimen266
-\pgf@yd=\dimen267
+\pgf@x=\dimen264
+\pgf@y=\dimen265
+\pgf@xa=\dimen266
+\pgf@ya=\dimen267
+\pgf@xb=\dimen268
+\pgf@yb=\dimen269
+\pgf@xc=\dimen270
+\pgf@yc=\dimen271
+\pgf@xd=\dimen272
+\pgf@yd=\dimen273
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count298
-\c@pgf@countb=\count299
-\c@pgf@countc=\count300
-\c@pgf@countd=\count301
-\t@pgf@toka=\toks32
-\t@pgf@tokb=\toks33
-\t@pgf@tokc=\toks34
-\pgf@sys@id@count=\count302
+\c@pgf@counta=\count302
+\c@pgf@countb=\count303
+\c@pgf@countc=\count304
+\c@pgf@countd=\count305
+\t@pgf@toka=\toks36
+\t@pgf@tokb=\toks37
+\t@pgf@tokc=\toks38
+\pgf@sys@id@count=\count306
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
 fg
@@ -530,8 +580,8 @@ File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
 ssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count303
-\pgfsyssoftpath@bigbuffer@items=\count304
+\pgfsyssoftpath@smallbuffer@items=\count307
+\pgfsyssoftpath@bigbuffer@items=\count308
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
 sprotocol.code.tex
@@ -547,12 +597,12 @@ Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
 code.tex)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
 r.code.tex
-\pgfmath@dimen=\dimen268
-\pgfmath@count=\count305
-\pgfmath@box=\box58
-\pgfmath@toks=\toks35
-\pgfmath@stack@operand=\toks36
-\pgfmath@stack@operation=\toks37
+\pgfmath@dimen=\dimen274
+\pgfmath@count=\count309
+\pgfmath@box=\box67
+\pgfmath@toks=\toks39
+\pgfmath@stack@operand=\toks40
+\pgfmath@stack@operation=\toks41
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
 ions.code.tex)
@@ -576,59 +626,59 @@ ions.integerarithmetics.code.tex)
 code.tex)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
 .code.tex
-\c@pgfmathroundto@lastzeros=\count306
+\c@pgfmathroundto@lastzeros=\count310
 ))
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
 tex)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 epoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@picminx=\dimen269
-\pgf@picmaxx=\dimen270
-\pgf@picminy=\dimen271
-\pgf@picmaxy=\dimen272
-\pgf@pathminx=\dimen273
-\pgf@pathmaxx=\dimen274
-\pgf@pathminy=\dimen275
-\pgf@pathmaxy=\dimen276
-\pgf@xx=\dimen277
-\pgf@xy=\dimen278
-\pgf@yx=\dimen279
-\pgf@yy=\dimen280
-\pgf@zx=\dimen281
-\pgf@zy=\dimen282
+\pgf@picminx=\dimen275
+\pgf@picmaxx=\dimen276
+\pgf@picminy=\dimen277
+\pgf@picmaxy=\dimen278
+\pgf@pathminx=\dimen279
+\pgf@pathmaxx=\dimen280
+\pgf@pathminy=\dimen281
+\pgf@pathmaxy=\dimen282
+\pgf@xx=\dimen283
+\pgf@xy=\dimen284
+\pgf@yx=\dimen285
+\pgf@yy=\dimen286
+\pgf@zx=\dimen287
+\pgf@zy=\dimen288
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 epathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@path@lastx=\dimen283
-\pgf@path@lasty=\dimen284
+\pgf@path@lastx=\dimen289
+\pgf@path@lasty=\dimen290
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 epathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@shorten@end@additional=\dimen285
-\pgf@shorten@start@additional=\dimen286
+\pgf@shorten@end@additional=\dimen291
+\pgf@shorten@start@additional=\dimen292
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 escopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfpic=\box59
-\pgf@hbox=\box60
-\pgf@layerbox@main=\box61
-\pgf@picture@serial@count=\count307
+\pgfpic=\box68
+\pgf@hbox=\box69
+\pgf@layerbox@main=\box70
+\pgf@picture@serial@count=\count311
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 egraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgflinewidth=\dimen287
+\pgflinewidth=\dimen293
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 etransformations.code.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@pt@x=\dimen288
-\pgf@pt@y=\dimen289
-\pgf@pt@temp=\dimen290
+\pgf@pt@x=\dimen294
+\pgf@pt@y=\dimen295
+\pgf@pt@temp=\dimen296
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 equick.code.tex
@@ -645,14 +695,14 @@ File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 earrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowsep=\dimen291
+\pgfarrowsep=\dimen297
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 eshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@max=\dimen292
-\pgf@sys@shading@range@num=\count308
-\pgf@shadingcount=\count309
+\pgf@max=\dimen298
+\pgf@sys@shading@range@num=\count312
+\pgf@shadingcount=\count313
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 eimage.code.tex
@@ -661,7 +711,7 @@ File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 eexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfexternal@startupbox=\box62
+\pgfexternal@startupbox=\box71
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 elayers.code.tex
@@ -682,7 +732,7 @@ File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
 shapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box63
+\pgfnodeparttextbox=\box72
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
 plot.code.tex
@@ -691,8 +741,8 @@ File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
 mp-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen293
-\pgf@nodesepend=\dimen294
+\pgf@nodesepstart=\dimen299
+\pgf@nodesepend=\dimen300
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
 mp-version-1-18.sty
@@ -710,10 +760,10 @@ ty
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
 code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen295
-\pgffor@skip=\dimen296
-\pgffor@stack=\toks38
-\pgffor@toks=\toks39
+\pgffor@iter=\dimen301
+\pgffor@skip=\dimen302
+\pgffor@stack=\toks42
+\pgffor@toks=\toks43
 ))
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z\tikz.code.tex
@@ -722,34 +772,34 @@ Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
 aryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count310
-\pgfplotmarksize=\dimen297
+\pgf@plot@mark@count=\count314
+\pgfplotmarksize=\dimen303
 )
-\tikz@lastx=\dimen298
-\tikz@lasty=\dimen299
-\tikz@lastxsaved=\dimen300
-\tikz@lastysaved=\dimen301
-\tikz@lastmovetox=\dimen302
-\tikz@lastmovetoy=\dimen303
-\tikzleveldistance=\dimen304
-\tikzsiblingdistance=\dimen305
-\tikz@figbox=\box64
-\tikz@figbox@bg=\box65
-\tikz@tempbox=\box66
-\tikz@tempbox@bg=\box67
-\tikztreelevel=\count311
-\tikznumberofchildren=\count312
-\tikznumberofcurrentchild=\count313
-\tikz@fig@count=\count314
+\tikz@lastx=\dimen304
+\tikz@lasty=\dimen305
+\tikz@lastxsaved=\dimen306
+\tikz@lastysaved=\dimen307
+\tikz@lastmovetox=\dimen308
+\tikz@lastmovetoy=\dimen309
+\tikzleveldistance=\dimen310
+\tikzsiblingdistance=\dimen311
+\tikz@figbox=\box73
+\tikz@figbox@bg=\box74
+\tikz@tempbox=\box75
+\tikz@tempbox@bg=\box76
+\tikztreelevel=\count315
+\tikznumberofchildren=\count316
+\tikznumberofcurrentchild=\count317
+\tikz@fig@count=\count318
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
 matrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count315
-\pgfmatrixcurrentcolumn=\count316
-\pgf@matrix@numberofcolumns=\count317
+\pgfmatrixcurrentrow=\count319
+\pgfmatrixcurrentcolumn=\count320
+\pgf@matrix@numberofcolumns=\count321
 )
-\tikz@expandcount=\count318
+\tikz@expandcount=\count322
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarytopaths.code.tex
@@ -758,10 +808,10 @@ File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
 aryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowinset=\dimen306
-\pgfarrowlength=\dimen307
-\pgfarrowwidth=\dimen308
-\pgfarrowlinewidth=\dimen309
+\pgfarrowinset=\dimen312
+\pgfarrowlength=\dimen313
+\pgfarrowwidth=\dimen314
+\pgfarrowlinewidth=\dimen315
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarypositioning.code.tex
@@ -782,52 +832,52 @@ File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@layerbox@background=\box68
-\pgf@layerboxsaved@background=\box69
+\pgf@layerbox@background=\box77
+\pgf@layerboxsaved@background=\box78
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count319
-\l__pdf_internal_box=\box70
+\l__color_backend_stack_int=\count323
+\l__pdf_internal_box=\box79
 ) (ieee_compsoc_helmet_detection.aux)
 \openout1 = `ieee_compsoc_helmet_detection.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
 
 -- Lines per column: 58 (exact).
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count320
-\scratchdimen=\dimen310
-\scratchbox=\box71
-\nofMPsegments=\count321
-\nofMParguments=\count322
-\everyMPshowfont=\toks40
-\MPscratchCnt=\count323
-\MPscratchDim=\dimen311
-\MPnumerator=\count324
-\makeMPintoPDFobject=\count325
-\everyMPtoPDFconversion=\toks41
+\scratchcounter=\count324
+\scratchdimen=\dimen316
+\scratchbox=\box80
+\nofMPsegments=\count325
+\nofMParguments=\count326
+\everyMPshowfont=\toks44
+\MPscratchCnt=\count327
+\MPscratchDim=\dimen317
+\MPnumerator=\count328
+\makeMPintoPDFobject=\count329
+\everyMPtoPDFconversion=\toks45
 )
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
 ase.sty
@@ -839,322 +889,224 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 24.
- (ieee_compsoc_helmet_detection.out) (ieee_compsoc_helmet_detection.out)
+LaTeX Info: Redefining \microtypecontext on input line 30.
+Package microtype Info: Applying patch `item' on input line 30.
+Package microtype Info: Applying patch `toc' on input line 30.
+Package microtype Info: Applying patch `eqnum' on input line 30.
+Package microtype Info: Applying patch `footnote' on input line 30.
+Package microtype Info: Applying patch `verbatim' on input line 30.
+LaTeX Info: Redefining \microtypesetup on input line 30.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+Package hyperref Info: Link coloring OFF on input line 30.
+
+(ieee_compsoc_helmet_detection.out) (ieee_compsoc_helmet_detection.out)
 \@outlinefile=\write4
 \openout4 = `ieee_compsoc_helmet_detection.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 42
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 48
 .
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 42
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `phv' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 48
 .
-LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
 
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
 
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 4
-2.
+8.
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 42
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 48
 .
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 44
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 50
 .
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 75.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--86
-\T1/ptm/m/n/10.03749 where $\OML/cmm/m/it/10 b[] \OT1/cmr/m/n/10 = (\OML/cmm/m/
-it/10 x[]; y[]; x[]; y[]\OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10.03749 de-notes a boun
-d-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--86
-\T1/ptm/m/n/10.03749 ing box in orig-i-nal im-age co-or-di-nates, $\OML/cmm/m/i
-t/10 c[] \OMS/cmsy/m/n/10 2
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--86
-\OMS/cmsy/m/n/10 f[]\OML/cmm/m/it/10 ; []\OMS/cmsy/m/n/10 g$ \T1/ptm/m/n/10.037
-49 is the
- []
-
-[1{C:/Users/moham/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/mo
-ham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
-
-
-]
-Overfull \hbox (9.99614pt too wide) in paragraph at lines 102--102
-[]|\T1/pcr/m/n/8.03 helmeted_head|  
- []
-
-
-Overfull \hbox (19.63213pt too wide) in paragraph at lines 102--102
-[]|\T1/pcr/m/n/8.03 unhelmeted_head|  
- []
-
-[2]
-Underfull \hbox (badness 1571) in paragraph at lines 141--142
-[]\T1/ptm/m/n/10.03749 Table []2[] sum-ma-rizes the can-di-date pub-lic dataset
-s.
- []
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `pcr' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 81.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [1{C:/Users/moham/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/m
+oham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
-Underfull \hbox (badness 1859) in paragraph at lines 174--175
-[]\T1/ptm/b/n/10.03749 Grouped strat-i-fied split-ting: \T1/ptm/m/n/10.03749 Cl
-eaned im-ages
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 90--92
+\T1/ptm/m/n/10.03749 (+20) where $\OML/cmm/m/it/10 b[] \OT1/cmr/m/n/10 = (\OML/
+cmm/m/it/10 x[]; y[]; x[]; y[]\OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10.03749 (+20) de-
+notes a bound-
  []
 
 
-Underfull \hbox (badness 2384) in paragraph at lines 174--175
-\T1/ptm/m/n/10.03749 are par-ti-tioned into a grouped, ap-prox-i-mately
+Underfull \hbox (badness 10000) in paragraph at lines 90--92
+\T1/ptm/m/n/10.03749 (+20) ing box in orig-i-nal im-age co-or-di-nates, $\OML/c
+mm/m/it/10 c[] \OMS/cmsy/m/n/10 2
  []
 
 
-Underfull \hbox (badness 3386) in paragraph at lines 174--175
-\T1/ptm/m/n/10.03749 (\T1/pcr/m/n/10.03749 helmeted_head \T1/ptm/m/n/10.03749 o
-nly, \T1/pcr/m/n/10.03749 unhelmeted_head
+Underfull \hbox (badness 4556) in paragraph at lines 90--92
+\OMS/cmsy/m/n/10 f[]\OML/cmm/m/it/10 ; []\OMS/cmsy/m/n/10 g$ \T1/ptm/m/n/10.037
+49 (+20) is the pre-
+ []
+
+[2] [3]
+Underfull \hbox (badness 1515) in paragraph at lines 208--209
+\T1/ptm/m/n/10.03749 (+20) are par-ti-tioned into a grouped, ap-prox-i-mately
  []
 
 
-Underfull \hbox (badness 1635) in paragraph at lines 183--184
-\T1/ptm/m/n/10.03749 ground can-di-date re-gions that are sub-se-quently
- []
-
-[3]
-Overfull \hbox (0.62651pt too wide) in paragraph at lines 201--201
- []|\T1/ptm/b/n/8.03 Params 
+Underfull \hbox (badness 3240) in paragraph at lines 208--209
+\T1/ptm/m/n/10.03749 (+20) (\T1/pcr/m/n/10.03749 helmeted_head \T1/ptm/m/n/10.0
+3749 (+20) only, \T1/pcr/m/n/10.03749 unhelmeted_head
  []
 
 
-Overfull \hbox (5.17935pt too wide) in paragraph at lines 201--201
- \T1/ptm/b/n/8.03 GFLOPs| 
+Underfull \hbox (badness 3199) in paragraph at lines 240--241
+\T1/pcr/m/n/9.03374 weights_backbone=None\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m
+/n/9.03374 num_classes=3 \T1/ptm/m/n/10.03749 (+20) (0: back-
  []
 
 
-Underfull \hbox (badness 4492) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 Al-though Faster R-CNN R50-FPN V2 achieves the
+Underfull \hbox (badness 5802) in paragraph at lines 240--241
+\T1/ptm/m/n/10.03749 (+20) ground, 1: \T1/pcr/m/n/9.03374 helmeted_head\T1/ptm/
+m/n/10.03749 (+20) , 2: \T1/pcr/m/n/9.03374 unhelmeted_head\T1/ptm/m/n/10.03749
+ (+20) ),
+ []
+
+[4] [5]
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+[]\T1/ptm/m/n/10.03749 (+20) All saved pre-dic-tions are scored with
  []
 
 
-Underfull \hbox (badness 2050) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 high-est COCO mAP in Ta-ble []3[], its two-stage RPN
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+\T1/pcr/m/n/10.03749 pycocotools.cocoeval.COCOeval \T1/ptm/m/n/10.03749 (+20) i
+n bounding-
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 and per-region clas-si-fi-ca-tion pipeline nearly dou-bles
-
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+[]\T1/ptm/m/n/10.03749 (+20) For mAP eval-u-a-tion, pre-dic-tions are re-
  []
 
 
-Underfull \hbox (badness 5417) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 GFLOPs rel-a-tive to Reti-naNet. We there-fore se-lect
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+\T1/ptm/m/n/10.03749 (+20) tained down to con-fi-dence $\OT1/cmr/m/n/10 0\OML/c
+mm/m/it/10 :\OT1/cmr/m/n/10 001$ \T1/ptm/m/n/10.03749 (+20) and capped
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 TorchVi-sion's orig-i-nal \T1/pcr/m/n/10.03749 retinanet_r
-esnet50_fpn
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+\T1/ptm/m/n/10.03749 (+20) at 300 de-tec-tions per im-age (TorchVi-sion:
  []
 
 
-Underfull \hbox (badness 2521) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 builder (34.0M base pa-ram-e-ters) as our con-ven-tional
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+\T1/pcr/m/n/10.03749 score_thresh=0.001\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n
+/10.03749 nms_thresh=0.7\T1/ptm/m/n/10.03749 (+20) ,
  []
 
 
-Underfull \hbox (badness 2126) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 one-stage CNN base-line [[]21[]], [[]22[]]. It is in-stan-
-ti-ated
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+\T1/pcr/m/n/10.03749 detections_per_img=300\T1/ptm/m/n/10.03749 (+20) ; Ul-tr-a
+-lyt-ics:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 204--205
-\T1/ptm/m/n/10.03749 with \T1/pcr/m/n/10.03749 weights=None\T1/ptm/m/n/10.03749
- , \T1/pcr/m/n/10.03749 weights_backbone=None\T1/ptm/m/n/10.03749 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 204--205
-\T1/pcr/m/n/10.03749 num_classes=3 \T1/ptm/m/n/10.03749 (0: back-ground, 1:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 204--205
-\T1/pcr/m/n/10.03749 helmeted_head\T1/ptm/m/n/10.03749 , 2: \T1/pcr/m/n/10.0374
-9 unhelmeted_head\T1/ptm/m/n/10.03749 ), and
- []
-
-
-Overfull \hbox (16.15094pt too wide) in paragraph at lines 236--247
- [][] 
- []
-
-
-Underfull \hbox (badness 1436) in paragraph at lines 249--250
-\T1/ptm/m/n/10.03749 GFLOPs), sub-stan-tially out-per-form-ing YOLO11n while
- []
-
-
-Underfull \hbox (badness 1360) in paragraph at lines 249--250
-\T1/ptm/m/n/10.03749 Ul-tr-a-lyt-ics in-tro-duced YOLO26 in Jan-uary 2026 [[]29
-[]],
- []
-
-[4]
-Underfull \hbox (badness 1448) in paragraph at lines 256--257
-[]\T1/ptm/b/n/10.03749 RT-DETR [[]10[]], [[]30[]]: \T1/ptm/m/n/10.03749 Adapts 
-DETR for real-
- []
-
-
-Underfull \hbox (badness 1360) in paragraph at lines 349--350
-[]\T1/ptm/m/n/10.03749 Each de-tec-tor runs a sin-gle pre-de-clared con-fig-u-r
-a-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 354--355
-[]\T1/ptm/m/n/10.03749 All saved pre-dic-tions are scored with
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 354--355
-\T1/pcr/m/n/10.03749 pycocotools.cocoeval.COCOeval \T1/ptm/m/n/10.03749 in boun
-ding-
- []
-
-[5]
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-[]\T1/ptm/m/n/10.03749 For mAP eval-u-a-tion, pre-dic-tions are re-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-\T1/ptm/m/n/10.03749 tained down to con-fi-dence $\OT1/cmr/m/n/10 0\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 001$ \T1/ptm/m/n/10.03749 and capped
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-\T1/ptm/m/n/10.03749 at 300 de-tec-tions per im-age (TorchVi-sion:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-\T1/pcr/m/n/10.03749 score_thresh=0.001\T1/ptm/m/n/10.03749 , \T1/pcr/m/n/10.03
-749 nms_thresh=0.7\T1/ptm/m/n/10.03749 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-\T1/pcr/m/n/10.03749 detections_per_img=300\T1/ptm/m/n/10.03749 ; Ul-tr-a-lyt-i
-cs:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-\T1/pcr/m/n/10.03749 conf=0.001\T1/ptm/m/n/10.03749 , \T1/pcr/m/n/10.03749 iou=
-0.7\T1/ptm/m/n/10.03749 , \T1/pcr/m/n/10.03749 agnostic_nms=False\T1/ptm/m/n/10
-.03749 ,
+Underfull \hbox (badness 10000) in paragraph at lines 393--394
+\T1/pcr/m/n/10.03749 conf=0.001\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n/10.0374
+9 iou=0.7\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n/10.03749 agnostic_nms=False\T
+1/ptm/m/n/10.03749 (+20) ,
  []
 
 [6]
-Overfull \hbox (6.43509pt too wide) in paragraph at lines 412--412
- []|\T1/pcr/b/n/7.02625 helmeted_head| 
- []
-
-
-Overfull \hbox (7.75339pt too wide) in paragraph at lines 412--412
- []|\T1/pcr/b/n/7.02625 unhelmeted_head| 
- []
-
-
-Underfull \hbox (badness 1590) in paragraph at lines 419--420
-\T1/ptm/m/n/10.03749 FPN (ran-domly ini-tial-ized one-stage CNN), YOLO11s
- []
-
-
-Underfull \hbox (badness 7740) in paragraph at lines 419--420
-\T1/ptm/m/n/10.03749 (COCO-pretrained mod-ern YOLO), and RT-DETR-L
- []
-
-
-Underfull \hbox (badness 4229) in paragraph at lines 457--458
-\T1/ptm/m/n/8.03 repos-i-tory. [On-line]. Avail-able: []$https : / / github . c
-om / njvisionpower /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 460--461
-[]$\T1/ptm/m/n/8.03 https : / / github . com / HCIILAB / SCUT-[]HEAD-[]Dataset-
-[]Release$[]
- []
-
-
-Underfull \hbox (badness 5460) in paragraph at lines 463--464
-[]\T1/ptm/m/n/8.03 M. Go-choo, ``Safety hel-met de-tec-tion with ex-tended la-b
-els
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 484--485
-\T1/ptm/m/n/8.03 models / generated / torchvision . models . detection . retina
-net _ resnet50 _
- []
-
-
-Underfull \hbox (badness 2197) in paragraph at lines 487--488
-[]\T1/ptm/m/n/8.03 PyTorch, ``TorchVi-sion Reti-naNet model builder source code
-,''
+Underfull \hbox (badness 1502) in paragraph at lines 510--511
+\T1/ptm/m/n/8.03 (+20) repos-i-tory. [On-line]. Avail-able: []$https : / / gith
+ub . com / njvisionpower /
  []
 
 [7]
-Underfull \hbox (badness 3029) in paragraph at lines 511--512
-[]\T1/ptm/m/n/8.03 Ultralytics, ``RT-DETR: Real-time de-tec-tion trans-former.'
-' [On-
+Underfull \hbox (badness 3872) in paragraph at lines 516--517
+[]\T1/ptm/m/n/8.03 (+20) M. Go-choo, ``Safety hel-met de-tec-tion with ex-tende
+d la-bels
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 514--515
-[]$\T1/ptm/m/n/8.03 https : / / github . com / ultralytics / ultralytics / blob
- / main / ultralytics / models /
+Underfull \hbox (badness 10000) in paragraph at lines 537--538
+[]\T1/ptm/m/n/8.03 (+20) TorchVision, ``\T1/pcr/m/n/8.03 retinanet_resnet50_fpn
+\T1/ptm/m/n/8.03 (+20) : Model
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--521
-[]\T1/ptm/m/n/8.03 COCO Con-sor-tium, ``\T1/pcr/m/n/8.03 pycocotools.cocoeval.C
-OCOeval
+Underfull \hbox (badness 3260) in paragraph at lines 567--568
+[]\T1/ptm/m/n/8.03 (+20) Ultralytics, ``RT-DETR trainer source code.'' [On-line
+]. Avail-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--521
-\T1/ptm/m/n/8.03 cocoapi / blob / master / PythonAPI / pycocotools / cocoeval .
- py$[] (ac-cessed
+Underfull \hbox (badness 6380) in paragraph at lines 567--568
+\T1/ptm/m/n/8.03 (+20) able: []$https : / / github . com / ultralytics / ultral
+ytics / blob / main / ultralytics /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 573--574
+[]\T1/ptm/m/n/8.03 (+20) COCO Con-sor-tium, ``\T1/pcr/m/n/8.03 pycocotools.coco
+eval.COCOeval
+ []
+
+
+Underfull \hbox (badness 2042) in paragraph at lines 573--574
+\T1/ptm/m/n/8.03 (+20) cocoapi / blob / master / PythonAPI / pycocotools / coco
+eval . py$[] (ac-cessed
  []
 
 
@@ -1168,9 +1120,19 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[8
-
-] (ieee_compsoc_helmet_detection.aux)
+- LAST -
+Extra skip:5.53291pt
+Left:401.59543pt/0.0pt
+Right:394.62521pt/1.4373pt
+Split: 362.37286pt
+Output:362.37286pt
+Pageshrink: 7.5pt
+Pagestretch: 7.5pt
+@colht:411.06847pt
+FLUSHEND [output]: 397.35564pt
+FLUSHEND [leftcolumn badness]: 12
+FUSHEND [rightcolumn badness]: 7
+[8] (ieee_compsoc_helmet_detection.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -1180,13 +1142,13 @@ hanged.
 (rerunfilecheck)             Checksum: 7D2ACCAC1654DD25FADD745E45F1DB48;3803.
  ) 
 Here is how much of TeX's memory you used:
- 23135 strings out of 474486
- 437814 string characters out of 5743754
- 1962542 words of memory out of 5000000
- 44925 multiletter control sequences out of 15000+600000
- 705014 words of font info for 206 fonts, out of 8000000 for 9000
+ 25798 strings out of 474486
+ 482915 string characters out of 5743754
+ 1979542 words of memory out of 5000000
+ 47079 multiletter control sequences out of 15000+600000
+ 725990 words of font info for 498 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,14n,87p,1650b,813s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,14n,87p,1650b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmmi7.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/pu
@@ -1204,9 +1166,9 @@ C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb>
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb
 >
-Output written on ieee_compsoc_helmet_detection.pdf (8 pages, 269517 bytes).
+Output written on ieee_compsoc_helmet_detection.pdf (8 pages, 279149 bytes).
 PDF statistics:
- 364 PDF objects out of 1000 (max. 8388607)
- 81 named destinations out of 1000 (max. 500000)
- 157 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 381 PDF objects out of 1000 (max. 8388607)
+ 87 named destinations out of 1000 (max. 500000)
+ 103069 words of extra memory for PDF output out of 106986 (max. 10000000)
 
