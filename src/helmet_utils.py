@@ -59,6 +59,41 @@ def set_global_seed(seed: int = DEFAULT_SEED) -> None:
         pass
 
 
+def get_project_paths(project_root: Path | str, seed: int = DEFAULT_SEED) -> Dict[str, Path]:
+    """Return and ensure the canonical data/ and Streamlit-ready artifacts/ folder structure."""
+    root = Path(project_root).resolve()
+    art = root / "artifacts"
+    paths = {
+        "root": root,
+        "data_raw": root / "data" / "raw" / "SHEL5K",
+        "data_processed": root / "data" / "processed" / "shel5k_head_level",
+        "coco": root / "data" / "processed" / "shel5k_head_level" / "coco",
+        "yolo": root / "data" / "processed" / "shel5k_head_level" / "yolo",
+        "qc_audit": root / "data" / "processed" / "shel5k_head_level" / "qc_audit",
+        "data_external": root / "data" / "external" / "gdut_hwd_reannotated",
+        # Streamlit-ready artifacts/ hierarchy
+        "artifacts": art,
+        "saved_processing": art / "saved_processing",
+        "saved_qc_audit": art / "saved_processing" / "qc_audit",
+        "models_retinanet": art / "saved_models" / "retinanet_r50_fpn",
+        "models_yolo11s": art / "saved_models" / "yolo11s",
+        "models_rtdetr": art / "saved_models" / "rtdetr_l",
+        "fig_dataset": art / "figures" / "01_dataset",
+        "fig_retinanet": art / "figures" / "02_retinanet",
+        "fig_yolo11s": art / "figures" / "03_yolo11s",
+        "fig_rtdetr": art / "figures" / "04_rtdetr",
+        "fig_comparison": art / "figures" / "05_comparison",
+        "out_retinanet": art / "evaluation" / f"retinanet_r50_fpn_seed{seed}",
+        "out_yolo11s": art / "evaluation" / f"yolo11s_seed{seed}",
+        "out_rtdetr": art / "evaluation" / f"rtdetr_l_seed{seed}",
+        "out_final": art / "evaluation" / "final_comparison",
+    }
+    for key, p in paths.items():
+        if key != "root":
+            p.mkdir(parents=True, exist_ok=True)
+    return paths
+
+
 # ---------------------------------------------------------------------------
 # Hashing & Near-Duplicate Grouping
 # ---------------------------------------------------------------------------

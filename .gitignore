@@ -14,8 +14,10 @@ wheels/
 # Virtual environments
 .venv
 
-# Datasets & training outputs (stored on Google Drive for Colab)
+# Datasets, artifacts, saved models & training outputs (stored on Google Drive for Colab)
 data/
+artifacts/
+models/
 outputs/
 *.pt
 
