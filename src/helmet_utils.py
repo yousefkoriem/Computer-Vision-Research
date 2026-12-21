@@ -1,8 +1,12 @@
-"""Shared utilities for Head-Level Safety Helmet Detection research pipeline.
+"""Shared utilities for 6-Class SHEL5K Safety Helmet Detection research pipeline.
 
-Implements the exact protocol specified in:
-"Head-Level Safety Helmet Detection in Construction Environments:
-A Practical Comparison of RetinaNet, YOLO11, and RT-DETR"
+Supports all 6 extended SHEL5K v4 classes:
+  1 (YOLO 0): helmet
+  2 (YOLO 1): head
+  3 (YOLO 2): head_with_helmet
+  4 (YOLO 3): person_with_helmet
+  5 (YOLO 4): person_without_helmet
+  6 (YOLO 5): face
 """
 
 from __future__ import annotations
@@ -12,7 +16,6 @@ import json
 import os
 import random
 import time
-from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -20,27 +23,51 @@ import cv2
 import numpy as np
 
 # ---------------------------------------------------------------------------
-# Protocol Constants
+# Protocol Constants (Full 6-Class SHEL5K v4)
 # ---------------------------------------------------------------------------
 IMG_SIZE: int = 640
 PAD_RGB: Tuple[int, int, int] = (114, 114, 114)
 DEFAULT_SEED: int = 42
 
 COCO_CATEGORIES: List[Dict[str, Any]] = [
-    {"id": 1, "name": "helmeted_head", "supercategory": "head"},
-    {"id": 2, "name": "unhelmeted_head", "supercategory": "head"},
+    {"id": 1, "name": "helmet", "supercategory": "ppe"},
+    {"id": 2, "name": "head", "supercategory": "head"},
+    {"id": 3, "name": "head_with_helmet", "supercategory": "head"},
+    {"id": 4, "name": "person_with_helmet", "supercategory": "person"},
+    {"id": 5, "name": "person_without_helmet", "supercategory": "person"},
+    {"id": 6, "name": "face", "supercategory": "head"},
 ]
-COCO_ID_TO_NAME: Dict[int, str] = {1: "helmeted_head", 2: "unhelmeted_head"}
-YOLO_TO_COCO: Dict[int, int] = {0: 1, 1: 2}
-COCO_TO_YOLO: Dict[int, int] = {1: 0, 2: 1}
+NUM_CLASSES: int = len(COCO_CATEGORIES)  # 6 foreground classes (TorchVision uses 7 incl. background)
+COCO_CLASS_IDS: Tuple[int, ...] = tuple(c["id"] for c in COCO_CATEGORIES)
+COCO_ID_TO_NAME: Dict[int, str] = {c["id"]: c["name"] for c in COCO_CATEGORIES}
+YOLO_TO_COCO: Dict[int, int] = {i: i + 1 for i in range(NUM_CLASSES)}
+COCO_TO_YOLO: Dict[int, int] = {i + 1: i for i in range(NUM_CLASSES)}
 
-# Canonical SHEL5K label name mapping (only the two head-level categories)
+# Canonical SHEL5K v4 XML label aliases -> COCO IDs 1..6
 SHEL5K_LABEL_MAP: Dict[str, int] = {
-    "head with helmet": 1,
-    "head_with_helmet": 1,
-    "helmeted_head": 1,
+    "helmet": 1,
     "head": 2,
     "unhelmeted_head": 2,
+    "head with helmet": 3,
+    "head_with_helmet": 3,
+    "helmeted_head": 3,
+    "person with helmet": 4,
+    "person_with_helmet": 4,
+    "person without helmet": 5,
+    "person_without_helmet": 5,
+    "person no helmet": 5,
+    "person_no_helmet": 5,
+    "face": 6,
+}
+
+# Distinct RGB colors for visual overlay rendering (COCO IDs 1..6)
+CLASS_COLORS_RGB: Dict[int, Tuple[int, int, int]] = {
+    1: (255, 193, 7),    # helmet: amber
+    2: (220, 38, 38),    # head (unhelmeted): red
+    3: (22, 163, 74),    # head_with_helmet: green
+    4: (37, 99, 235),    # person_with_helmet: blue
+    5: (234, 88, 12),    # person_without_helmet: orange-red
+    6: (147, 51, 234),   # face: purple
 }
 
 
@@ -63,13 +90,14 @@ def get_project_paths(project_root: Path | str, seed: int = DEFAULT_SEED) -> Dic
     """Return and ensure the canonical data/ and Streamlit-ready artifacts/ folder structure."""
     root = Path(project_root).resolve()
     art = root / "artifacts"
+    proc = root / "data" / "processed" / "shel5k_6class"
     paths = {
         "root": root,
         "data_raw": root / "data" / "raw" / "SHEL5K",
-        "data_processed": root / "data" / "processed" / "shel5k_head_level",
-        "coco": root / "data" / "processed" / "shel5k_head_level" / "coco",
-        "yolo": root / "data" / "processed" / "shel5k_head_level" / "yolo",
-        "qc_audit": root / "data" / "processed" / "shel5k_head_level" / "qc_audit",
+        "data_processed": proc,
+        "coco": proc / "coco",
+        "yolo": proc / "yolo",
+        "qc_audit": proc / "qc_audit",
         "data_external": root / "data" / "external" / "gdut_hwd_reannotated",
         # Streamlit-ready artifacts/ hierarchy
         "artifacts": art,
@@ -192,7 +220,7 @@ def coco_xywh_to_xyxy(box: Sequence[float]) -> List[float]:
 
 
 # ---------------------------------------------------------------------------
-# Unified COCO Evaluation (maxDets = [1, 10, 300])
+# Unified COCO Evaluation (maxDets = [1, 10, 300], all 6 classes)
 # ---------------------------------------------------------------------------
 def run_coco_eval(
     gt_json_path: Path | str,
@@ -201,7 +229,7 @@ def run_coco_eval(
     image_ids: Optional[List[int]] = None,
     verbose: bool = False,
 ) -> Dict[str, float]:
-    """Run pycocotools COCOeval with crowded-scene maxDets=[1, 10, 300]."""
+    """Run pycocotools COCOeval with crowded-scene maxDets=[1, 10, 300] across all 6 SHEL5K classes."""
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
 
@@ -213,13 +241,10 @@ def run_coco_eval(
         pred_list = predictions
 
     if len(pred_list) == 0:
-        return {
-            "mAP_50_95": 0.0,
-            "mAP_50": 0.0,
-            "AP_small": 0.0,
-            "AP_helmeted_head": 0.0,
-            "AP_unhelmeted_head": 0.0,
-        }
+        empty = {"mAP_50_95": 0.0, "mAP_50": 0.0, "AP_small": 0.0}
+        for cname in COCO_ID_TO_NAME.values():
+            empty[f"AP_{cname}"] = 0.0
+        return empty
 
     coco_dt = coco_gt.loadRes(pred_list)
     coco_eval = COCOeval(coco_gt, coco_dt, iouType="bbox")
@@ -247,7 +272,6 @@ def run_coco_eval(
         "AP_small": float(stats[3]),
     }
 
-    # Per-class AP@50-95 (precision array shape: [T, R, K, A, M])
     precisions = coco_eval.eval["precision"]
     for idx, cat_id in enumerate(coco_eval.params.catIds):
         cat_name = COCO_ID_TO_NAME.get(cat_id, f"cat_{cat_id}")
@@ -259,7 +283,7 @@ def run_coco_eval(
 
 
 # ---------------------------------------------------------------------------
-# Class-Aware P/R/F1 & Diagnostic 3x3 Confusion Matrix (IoU >= 0.50)
+# Class-Aware P/R/F1 & Diagnostic (K+1)x(K+1) Confusion Matrix (IoU >= 0.50)
 # ---------------------------------------------------------------------------
 def compute_iou_matrix(boxes_a: np.ndarray, boxes_b: np.ndarray) -> np.ndarray:
     """Pairwise IoU matrix between two [N, 4] and [M, 4] xyxy arrays."""
@@ -312,13 +336,14 @@ def evaluate_prf1_and_cm(
     conf_thresh: float,
     iou_thresh: float = 0.50,
 ) -> Dict[str, Any]:
-    """Compute class-aware 1-to-1 P/R/F1, macro-F1, and diagnostic 3x3 confusion matrix."""
-    tp = {1: 0, 2: 0}
-    fp = {1: 0, 2: 0}
-    fn = {1: 0, 2: 0}
+    """Compute class-aware 1-to-1 P/R/F1, 6-class macro-F1, and diagnostic 7x7 confusion matrix."""
+    tp = {cid: 0 for cid in COCO_CLASS_IDS}
+    fp = {cid: 0 for cid in COCO_CLASS_IDS}
+    fn = {cid: 0 for cid in COCO_CLASS_IDS}
 
-    # Diagnostic 3x3 matrix: rows = [H, U, BG/FA], cols = [H, U, BG/Missed]
-    cm = np.zeros((3, 3), dtype=np.int64)
+    # Diagnostic 7x7 matrix: rows = [6 classes, BG/FA], cols = [6 classes, BG/Missed]
+    cm = np.zeros((NUM_CLASSES + 1, NUM_CLASSES + 1), dtype=np.int64)
+    bg_idx = NUM_CLASSES
 
     for iid in img_ids:
         gts = gt_by_img.get(iid, [])
@@ -326,7 +351,7 @@ def evaluate_prf1_and_cm(
         preds.sort(key=lambda x: x[2], reverse=True)
 
         # 1) Class-aware greedy 1-to-1 matching at IoU >= iou_thresh
-        for cid in (1, 2):
+        for cid in COCO_CLASS_IDS:
             gt_c = np.array([b for b, c in gts if c == cid], dtype=np.float32).reshape(-1, 4)
             pr_c = np.array([b for b, c, _ in preds if c == cid], dtype=np.float32).reshape(-1, 4)
             matched_gt = set()
@@ -349,7 +374,7 @@ def evaluate_prf1_and_cm(
                 fp[cid] += len(pr_c)
                 fn[cid] += len(gt_c)
 
-        # 2) Diagnostic class-agnostic matching for 3x3 confusion matrix
+        # 2) Diagnostic class-agnostic matching for 7x7 confusion matrix
         gt_boxes = np.array([b for b, _ in gts], dtype=np.float32).reshape(-1, 4)
         gt_cls = [c for _, c in gts]
         pr_boxes = np.array([b for b, _, _ in preds], dtype=np.float32).reshape(-1, 4)
@@ -369,16 +394,16 @@ def evaluate_prf1_and_cm(
                     matched_gt_diag.add(best_gi)
                     cm[gt_cls[best_gi] - 1, pr_cls[pi] - 1] += 1
                 else:
-                    cm[2, pr_cls[pi] - 1] += 1  # Background / false alarm
+                    cm[bg_idx, pr_cls[pi] - 1] += 1
         else:
             for pc in pr_cls:
-                cm[2, pc - 1] += 1
+                cm[bg_idx, pc - 1] += 1
 
         for gi in range(len(gt_boxes)):
             if gi not in matched_gt_diag:
-                cm[gt_cls[gi] - 1, 2] += 1  # Missed ground-truth head
+                cm[gt_cls[gi] - 1, bg_idx] += 1
 
-    metrics: Dict[str, Any] = {"conf_thresh": float(conf_thresh), "confusion_matrix_3x3": cm}
+    metrics: Dict[str, Any] = {"conf_thresh": float(conf_thresh), "confusion_matrix": cm}
     f1s = []
     for cid, name in COCO_ID_TO_NAME.items():
         p = tp[cid] / (tp[cid] + fp[cid]) if (tp[cid] + fp[cid]) > 0 else 0.0
@@ -397,21 +422,19 @@ def sweep_validation_threshold(
     gt_by_img: Dict[int, List[Tuple[List[float], int]]],
     preds_by_img: Dict[int, List[Tuple[List[float], int, float]]],
     iou_thresh: float = 0.50,
+    step: float = 0.005,
 ) -> Tuple[float, Dict[str, Any]]:
-    """Select global confidence threshold maximizing validation macro-F1 over 0.001..0.999.
-
-    Ties are broken in favor of the higher threshold per protocol.
-    """
-    best_thresh = 0.001
+    """Select global confidence threshold maximizing 6-class validation macro-F1 (ties -> higher)."""
+    best_thresh = step
     best_f1 = -1.0
     best_metrics: Dict[str, Any] = {}
 
-    for step in range(1, 1000):
-        t = step / 1000.0
-        m = evaluate_prf1_and_cm(img_ids, gt_by_img, preds_by_img, t, iou_thresh=iou_thresh)
-        if m["macro_f1"] >= best_f1:  # >= breaks ties toward higher threshold
+    thresholds = np.round(np.arange(step, 1.0, step), 4)
+    for t in thresholds:
+        m = evaluate_prf1_and_cm(img_ids, gt_by_img, preds_by_img, float(t), iou_thresh=iou_thresh)
+        if m["macro_f1"] >= best_f1:
             best_f1 = m["macro_f1"]
-            best_thresh = t
+            best_thresh = float(t)
             best_metrics = m
     return best_thresh, best_metrics
 
@@ -423,7 +446,7 @@ def paired_image_bootstrap(
     n_resamples: int = 1000,
     seed: int = DEFAULT_SEED,
 ) -> Dict[str, Any]:
-    """Paired image-level bootstrap (95% CIs) for mAP@50-95, unhelmeted recall, and pairwise AP diffs."""
+    """Paired image-level bootstrap (95% CIs) for mAP@50-95, safety-critical recalls, and pairwise AP diffs."""
     rng = np.random.default_rng(seed)
     with open(gt_json_path, "r", encoding="utf-8") as f:
         gt_data = json.load(f)
@@ -435,7 +458,8 @@ def paired_image_bootstrap(
     }
 
     map_samples: Dict[str, List[float]] = {k: [] for k in model_preds}
-    u_rec_samples: Dict[str, List[float]] = {k: [] for k in model_preds}
+    head_rec_samples: Dict[str, List[float]] = {k: [] for k in model_preds}
+    person_no_rec_samples: Dict[str, List[float]] = {k: [] for k in model_preds}
 
     for _ in range(n_resamples):
         sampled_ids = rng.choice(all_img_ids, size=len(all_img_ids), replace=True).tolist()
@@ -446,16 +470,22 @@ def paired_image_bootstrap(
             prf = evaluate_prf1_and_cm(
                 sampled_ids, gt_by_img, pr_by_img, conf_thresh=model_thresholds[name]
             )
-            u_rec_samples[name].append(prf["recall_unhelmeted_head"])
+            head_rec_samples[name].append(prf["recall_head"])
+            person_no_rec_samples[name].append(prf["recall_person_without_helmet"])
 
     summary: Dict[str, Any] = {"models": {}, "pairwise_mAP_diff": {}}
     names = list(model_preds.keys())
     for name in names:
         m_arr = np.array(map_samples[name])
-        u_arr = np.array(u_rec_samples[name])
+        h_arr = np.array(head_rec_samples[name])
+        p_arr = np.array(person_no_rec_samples[name])
         summary["models"][name] = {
             "mAP_50_95_ci95": (float(np.percentile(m_arr, 2.5)), float(np.percentile(m_arr, 97.5))),
-            "unhelmeted_recall_ci95": (float(np.percentile(u_arr, 2.5)), float(np.percentile(u_arr, 97.5))),
+            "head_recall_ci95": (float(np.percentile(h_arr, 2.5)), float(np.percentile(h_arr, 97.5))),
+            "person_without_helmet_recall_ci95": (
+                float(np.percentile(p_arr, 2.5)),
+                float(np.percentile(p_arr, 97.5)),
+            ),
         }
 
     for i in range(len(names)):
