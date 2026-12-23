@@ -14,6 +14,7 @@
 \usepackage{array}
 \usepackage{microtype}
 \usepackage{flushend}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
@@ -238,7 +239,7 @@ RetinaNet R50-FPN V2 & One-stage & FPN + dense anchors + Focal Loss & 41.5 & 38.
 \textbf{CNN Selection (RetinaNet-R50-FPN from Scratch):} Although Faster R-CNN R50-FPN V2 achieves the highest COCO mAP in Table~\ref{tab:cnn_comp}, its two-stage RPN and per-region classification pipeline nearly doubles GFLOPs relative to RetinaNet. We therefore select TorchVision's original \code{retinanet\_resnet50\_fpn} builder (34.0M base parameters) as our conventional one-stage CNN baseline~\cite{tv_retinanet,tv_retinanet_src}. It is instantiated with \code{weights=None}, \code{weights\_backbone=None}, \code{num\_classes=3} (0: background, 1: \code{helmeted\_head}, 2: \code{unhelmeted\_head}), and \code{trainable\_backbone\_layers=5}. Explicitly setting \code{weights\_backbone=None} prevents silent loading of ImageNet weights and ensures ordinary \code{BatchNorm2d} layers update running statistics throughout all five trainable backbone stages. Training from scratch tests whether a conventional CNN can converge effectively on SHEL5K without external pretraining~\cite{he2019}. Note that Focal Loss addresses foreground--background imbalance rather than the $2.62{:}1$ imbalance between helmeted and unhelmeted heads.
 
 \subsection{YOLO-Based Object Detectors}
-Modern YOLO detectors follow a backbone--neck--head design optimized for real-time multi-scale inference:
+Modern YOLO detectors follow a backbone--neck--head design optimized for real-time multi-scale inference. Although both \textbf{SSD} and \textbf{YOLO} are one-stage detectors that predict classes and bounding boxes in a single forward pass without a Region Proposal Network, they differ fundamentally in feature fusion, localization formulation, and small-object accuracy. Classic SSD~\cite{liu2016} makes dense predictions over predefined default anchor boxes across multiple backbone resolutions (e.g., VGG-16) independently without top-down semantic feature fusion, leaving shallow layers with weak semantic context for small distant objects (25.1 COCO box mAP at 34.9~GFLOPs for SSD300). By contrast, modern YOLO architectures employ a strong CSP/C3k2 backbone paired with a bidirectional top-down/bottom-up feature-fusion neck (FPN+PAN) that enriches high-resolution P3 feature maps with deep semantic cues, and replace predefined anchors with an \textbf{anchor-free decoupled head} that separates classification from Distribution Focal Loss (DFL) box regression—achieving markedly higher accuracy per FLOP (e.g., YOLO11s reaches 47.0 COCO mAP@50--95 at 21.6~GFLOPs). Within the YOLO family, we compare three recent small-scale variants:
 \begin{itemize}
 \item \textbf{YOLOv8s~\cite{ultralytics_v8_v11}:} Introduces an anchor-free decoupled detection head and C2f blocks, reporting 44.9 COCO mAP@50--95 at $640\times640$.
 \item \textbf{YOLOv10s~\cite{ultralytics_v10_v11}:} Introduces consistent dual label assignments for NMS-free end-to-end inference and efficiency-driven architectural refinement, reporting 46.3 COCO mAP@50--95 at $640\times640$.
@@ -466,52 +467,52 @@ This study presented and executed a unified head-level safety helmet detection c
 \setlength{\itemsep}{0pt plus 0.3pt}
 
 \bibitem{ilo2022}
-International Labour Organization, \emph{Safety and Health in Construction: Revised Edition (ILO Code of Practice)}, Geneva, Switzerland: ILO, 2022.
+International Labour Organization, \emph{Safety and Health in Construction: Revised Edition (ILO Code of Practice)}, Geneva, Switzerland: ILO, 2022. [Online]. Available: \url{https://www.ilo.org/resource/other/safety-and-health-construction-revised-edition}
 
 \bibitem{sun2024}
-Y.~Sun, Z.~Sun, and W.~Chen, ``The evolution of object detection methods,'' \emph{Engineering Applications of Artificial Intelligence}, vol.~133, Part~E, art.~108458, 2024.
+Y.~Sun, Z.~Sun, and W.~Chen, ``The evolution of object detection methods,'' \emph{Engineering Applications of Artificial Intelligence}, vol.~133, Part~E, art.~108458, 2024. [Online]. Available: \url{https://doi.org/10.1016/j.engappai.2024.108458}
 
 \bibitem{pagire2025}
-V.~Pagire, M.~Chavali, and A.~Kale, ``A comprehensive review of object detection with traditional and deep learning methods,'' \emph{Signal Processing}, vol.~237, art.~110075, 2025.
+V.~Pagire, M.~Chavali, and A.~Kale, ``A comprehensive review of object detection with traditional and deep learning methods,'' \emph{Signal Processing}, vol.~237, art.~110075, 2025. [Online]. Available: \url{https://doi.org/10.1016/j.sigpro.2025.110075}
 
 \bibitem{rahaman2026}
-M.~F. Rahaman, X.~Li, M.~N.~M. Sunny, M.~Amjad, X.~Gao, and S.~Hasan, ``Object detection in computer vision: A comprehensive review of algorithms, datasets, and evaluation techniques,'' \emph{Sensors}, vol.~26, no.~20, art.~6663, 2026.
+M.~F. Rahaman, X.~Li, M.~N.~M. Sunny, M.~Amjad, X.~Gao, and S.~Hasan, ``Object detection in computer vision: A comprehensive review of algorithms, datasets, and evaluation techniques,'' \emph{Sensors}, vol.~26, no.~20, art.~6663, 2026. [Online]. Available: \url{https://doi.org/10.3390/s26206663}
 
 \bibitem{shen2021}
-J.~Shen, X.~Xiong, Y.~Li, W.~He, P.~Li, and X.~Zheng, ``Detecting safety helmet wearing on construction sites with bounding-box regression and deep transfer learning,'' \emph{Computer-Aided Civil and Infrastructure Engineering}, vol.~36, no.~2, pp.~180--196, 2021.
+J.~Shen, X.~Xiong, Y.~Li, W.~He, P.~Li, and X.~Zheng, ``Detecting safety helmet wearing on construction sites with bounding-box regression and deep transfer learning,'' \emph{Computer-Aided Civil and Infrastructure Engineering}, vol.~36, no.~2, pp.~180--196, 2021. [Online]. Available: \url{https://doi.org/10.1111/mice.12579}
 
 \bibitem{liu2021}
-W.~Liu, Q.~Meng, Z.~Li, and X.~Hu, ``Applications of computer vision in monitoring the unsafe behavior of construction workers: Current status and challenges,'' \emph{Buildings}, vol.~11, no.~9, art.~409, 2021.
+W.~Liu, Q.~Meng, Z.~Li, and X.~Hu, ``Applications of computer vision in monitoring the unsafe behavior of construction workers: Current status and challenges,'' \emph{Buildings}, vol.~11, no.~9, art.~409, 2021. [Online]. Available: \url{https://doi.org/10.3390/buildings11090409}
 
 \bibitem{barlybayev2026}
-A.~Barlybayev \emph{et~al.}, ``Systematic review of computer-vision technologies for personal protective equipment compliance monitoring,'' \emph{Computers}, vol.~15, no.~6, art.~388, 2026.
+A.~Barlybayev \emph{et~al.}, ``Systematic review of computer-vision technologies for personal protective equipment compliance monitoring,'' \emph{Computers}, vol.~15, no.~6, art.~388, 2026. [Online]. Available: \url{https://doi.org/10.3390/computers15060388}
 
 \bibitem{chen2016}
-L.~Chen \emph{et~al.}, ``Automatic detection of helmet uses for construction safety,'' in \emph{Proc. IEEE/WIC/ACM Int. Conf. Web Intelligence Workshops}, 2016, pp.~135--142.
+L.~Chen \emph{et~al.}, ``Automatic detection of helmet uses for construction safety,'' in \emph{Proc. IEEE/WIC/ACM Int. Conf. Web Intelligence Workshops (WIW)}, 2016, pp.~135--142. [Online]. Available: \url{https://doi.org/10.1109/WIW.2016.045}
 
 \bibitem{wu2019}
-J.~Wu, N.~Cai, W.~Chen, H.~Wang, and G.~Wang, ``Automatic detection of hardhats worn by construction personnel: A deep learning approach and benchmark dataset,'' \emph{Automation in Construction}, vol.~106, art.~102894, 2019.
+J.~Wu, N.~Cai, W.~Chen, H.~Wang, and G.~Wang, ``Automatic detection of hardhats worn by construction personnel: A deep learning approach and benchmark dataset,'' \emph{Automation in Construction}, vol.~106, art.~102894, 2019. [Online]. Available: \url{https://doi.org/10.1016/j.autcon.2019.102894}
 
 \bibitem{nath2020}
-N.~D. Nath, A.~H. Behzadan, and S.~G. Paal, ``Deep learning for site safety: Real-time detection of personal protective equipment,'' \emph{Automation in Construction}, vol.~112, art.~103085, 2020.
+N.~D. Nath, A.~H. Behzadan, and S.~G. Paal, ``Deep learning for site safety: Real-time detection of personal protective equipment,'' \emph{Automation in Construction}, vol.~112, art.~103085, 2020. [Online]. Available: \url{https://doi.org/10.1016/j.autcon.2020.103085}
 
 \bibitem{wang2021}
-Z.~Wang, Y.~Wu, L.~Yang, A.~Thirunavukarasu, C.~Evison, and Y.~Zhao, ``Fast personal protective equipment detection for real construction sites using deep learning approaches,'' \emph{Sensors}, vol.~21, no.~10, art.~3478, 2021.
+Z.~Wang, Y.~Wu, L.~Yang, A.~Thirunavukarasu, C.~Evison, and Y.~Zhao, ``Fast personal protective equipment detection for real construction sites using deep learning approaches,'' \emph{Sensors}, vol.~21, no.~10, art.~3478, 2021. [Online]. Available: \url{https://doi.org/10.3390/s21103478}
 
 \bibitem{otgonbold2022}
-M.-E. Otgonbold \emph{et~al.}, ``SHEL5K: An extended dataset and benchmarking for safety helmet detection,'' \emph{Sensors}, vol.~22, no.~6, art.~2315, 2022.
+M.-E. Otgonbold \emph{et~al.}, ``SHEL5K: An extended dataset and benchmarking for safety helmet detection,'' \emph{Sensors}, vol.~22, no.~6, art.~2315, 2022. [Online]. Available: \url{https://doi.org/10.3390/s22062315}
 
 \bibitem{carion2020}
-N.~Carion \emph{et~al.}, ``End-to-end object detection with transformers,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2020, pp.~213--229.
+N.~Carion \emph{et~al.}, ``End-to-end object detection with transformers,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2020, pp.~213--229. [Online]. Available: \url{https://arxiv.org/abs/2005.12872}
 
 \bibitem{zhu2021}
-X.~Zhu, W.~Su, L.~Lu, B.~Li, X.~Wang, and J.~Dai, ``Deformable DETR: Deformable transformers for end-to-end object detection,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021.
+X.~Zhu, W.~Su, L.~Lu, B.~Li, X.~Wang, and J.~Dai, ``Deformable DETR: Deformable transformers for end-to-end object detection,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2021. [Online]. Available: \url{https://arxiv.org/abs/2010.04159}
 
 \bibitem{zhao2024}
-Y.~Zhao \emph{et~al.}, ``DETRs beat YOLOs on real-time object detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2024.
+Y.~Zhao \emph{et~al.}, ``DETRs beat YOLOs on real-time object detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2024. [Online]. Available: \url{https://arxiv.org/abs/2304.08069}
 
 \bibitem{peng2025}
-Y.~Peng \emph{et~al.}, ``D-FINE: Redefine regression task in DETRs as fine-grained distribution refinement,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+Y.~Peng \emph{et~al.}, ``D-FINE: Redefine regression task in DETRs as fine-grained distribution refinement,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025. [Online]. Available: \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/6cf58a87e3097e7d1f9be3e8693a93de-Abstract-Conference.html}
 
 \bibitem{shwd}
 njvisionpower, ``Safety-Helmet-Wearing-Dataset (SHWD),'' GitHub repository. [Online]. Available: \url{https://github.com/njvisionpower/Safety-Helmet-Wearing-Dataset} (accessed Dec.~20, 2026).
@@ -520,22 +521,22 @@ njvisionpower, ``Safety-Helmet-Wearing-Dataset (SHWD),'' GitHub repository. [Onl
 HCIILAB, ``SCUT-HEAD Dataset Release.'' [Online]. Available: \url{https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release} (accessed Dec.~20, 2026).
 
 \bibitem{gochoo2022}
-M.~Gochoo, ``Safety helmet detection with extended labels 5K images (SHEL5K),'' Mendeley Data, Version~4, 2022, doi: 10.17632/9rcv8mm682.4.
+M.~Gochoo, ``Safety helmet detection with extended labels 5K images (SHEL5K),'' Mendeley Data, Version~4, 2022. [Online]. Available: \url{https://doi.org/10.17632/9rcv8mm682.4}
 
 \bibitem{ren2015}
-S.~Ren, K.~He, R.~Girshick, and J.~Sun, ``Faster R-CNN: Towards real-time object detection with region proposal networks,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~28, 2015.
+S.~Ren, K.~He, R.~Girshick, and J.~Sun, ``Faster R-CNN: Towards real-time object detection with region proposal networks,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~28, 2015. [Online]. Available: \url{https://arxiv.org/abs/1506.01497}
 
 \bibitem{liu2016}
-W.~Liu \emph{et~al.}, ``SSD: Single shot MultiBox detector,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2016, pp.~21--37.
+W.~Liu \emph{et~al.}, ``SSD: Single shot MultiBox detector,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2016, pp.~21--37. [Online]. Available: \url{https://arxiv.org/abs/1512.02325}
 
 \bibitem{lin2017focal}
-T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll{\'a}r, ``Focal loss for dense object detection,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017, pp.~2980--2988.
+T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll{\'a}r, ``Focal loss for dense object detection,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017, pp.~2980--2988. [Online]. Available: \url{https://doi.org/10.1109/ICCV.2017.324} and \url{https://arxiv.org/abs/1708.02002}
 
 \bibitem{he2016}
-K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~770--778.
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~770--778. [Online]. Available: \url{https://doi.org/10.1109/CVPR.2016.90} and \url{https://arxiv.org/abs/1512.03385}
 
 \bibitem{lin2017fpn}
-T.-Y. Lin, P.~Doll{\'a}r, R.~Girshick, K.~He, B.~Hariharan, and S.~Belongie, ``Feature pyramid networks for object detection,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2017, pp.~936--944.
+T.-Y. Lin, P.~Doll{\'a}r, R.~Girshick, K.~He, B.~Hariharan, and S.~Belongie, ``Feature pyramid networks for object detection,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2017, pp.~936--944. [Online]. Available: \url{https://doi.org/10.1109/CVPR.2017.106} and \url{https://arxiv.org/abs/1612.03144}
 
 \bibitem{tv_models}
 TorchVision, ``Models and pre-trained weights---Object detection.'' [Online]. Available: \url{https://pytorch.org/vision/stable/models.html} (accessed Dec.~20, 2026).
@@ -547,10 +548,10 @@ TorchVision, ``\texttt{retinanet\_resnet50\_fpn}: Model documentation,'' v0.25. 
 PyTorch, ``TorchVision RetinaNet model builder source code,'' v0.25.0. [Online]. Available: \url{https://github.com/pytorch/vision/blob/v0.25.0/torchvision/models/detection/retinanet.py} (accessed Dec.~20, 2026).
 
 \bibitem{he2019}
-K.~He, R.~Girshick, and P.~Doll{\'a}r, ``Rethinking ImageNet pre-training,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, pp.~4918--4927.
+K.~He, R.~Girshick, and P.~Doll{\'a}r, ``Rethinking ImageNet pre-training,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, pp.~4918--4927. [Online]. Available: \url{https://doi.org/10.1109/ICCV.2019.00502} and \url{https://arxiv.org/abs/1811.08883}
 
 \bibitem{li2020}
-X.~Li \emph{et~al.}, ``Generalized focal loss: Learning qualified and distributed bounding boxes for dense object detection,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~33, 2020, pp.~21002--21012.
+X.~Li \emph{et~al.}, ``Generalized focal loss: Learning qualified and distributed bounding boxes for dense object detection,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~33, 2020, pp.~21002--21012. [Online]. Available: \url{https://arxiv.org/abs/2006.04388}
 
 \bibitem{ultralytics_v8_v11}
 Ultralytics, ``YOLOv8 vs.\ YOLO11: A comprehensive technical comparison.'' [Online]. Available: \url{https://docs.ultralytics.com/compare/yolov8-vs-yolo11/} (accessed Dec.~20, 2026).
@@ -562,7 +563,7 @@ Ultralytics, ``YOLOv10 vs.\ YOLO11: A comprehensive technical comparison.'' [Onl
 Ultralytics, ``YOLO11: Models, benchmarks and usage examples.'' [Online]. Available: \url{https://docs.ultralytics.com/models/yolo11/} (accessed Dec.~20, 2026).
 
 \bibitem{lin2014coco}
-T.-Y. Lin \emph{et~al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2014, pp.~740--755.
+T.-Y. Lin \emph{et~al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2014, pp.~740--755. [Online]. Available: \url{https://doi.org/10.1007/978-3-319-10602-1_48} and \url{https://arxiv.org/abs/1405.0312}
 
 \bibitem{ultralytics_yolo26}
 Ultralytics, ``YOLO26: Models, benchmarks and usage examples.'' [Online]. Available: \url{https://docs.ultralytics.com/models/yolo26/} (accessed Dec.~20, 2026).
@@ -574,7 +575,7 @@ Ultralytics, ``RT-DETR: Real-time detection transformer.'' [Online]. Available: 
 Ultralytics, ``RT-DETR trainer source code.'' [Online]. Available: \url{https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/rtdetr/train.py} (accessed Dec.~20, 2026).
 
 \bibitem{padilla2021}
-R.~Padilla, W.~L. Passos, T.~L.~B. Dias, S.~L. Netto, and E.~A.~B. da~Silva, ``A comparative analysis of object detection metrics with a companion open-source toolkit,'' \emph{Electronics}, vol.~10, no.~3, art.~279, 2021.
+R.~Padilla, W.~L. Passos, T.~L.~B. Dias, S.~L. Netto, and E.~A.~B. da~Silva, ``A comparative analysis of object detection metrics with a companion open-source toolkit,'' \emph{Electronics}, vol.~10, no.~3, art.~279, 2021. [Online]. Available: \url{https://doi.org/10.3390/electronics10030279}
 
 \bibitem{cocoeval_src}
 COCO Consortium, ``\texttt{pycocotools.cocoeval.COCOeval} source code.'' [Online]. Available: \url{https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py} (accessed Dec.~20, 2026).

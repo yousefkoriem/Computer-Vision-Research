@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  23 DEC 2026 02:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  23 DEC 2026 11:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -363,8 +363,16 @@ Package: flushend 2026/11/18 v4.4 Balancing columns in twocolumn mode (ST)
 \atColsBreak=\toks30
 \atColsEnd=\toks31
 \oldbreak@skip=\dimen257
-) (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+) (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
+(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
+
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 )
@@ -443,11 +451,6 @@ Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
 \c@Hy@tempcnt=\count295
-
-(C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
-\Urlmuskip=\muskip17
-Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
 LaTeX Info: Redefining \url on input line 4786.
 \XeTeXLinkMargin=\dimen259
 
@@ -843,24 +846,24 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 ) (ieee_compsoc_helmet_detection.aux)
 \openout1 = `ieee_compsoc_helmet_detection.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
 
 -- Lines per column: 58 (exact).
 
@@ -889,13 +892,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 30.
-Package microtype Info: Applying patch `item' on input line 30.
-Package microtype Info: Applying patch `toc' on input line 30.
-Package microtype Info: Applying patch `eqnum' on input line 30.
-Package microtype Info: Applying patch `footnote' on input line 30.
-Package microtype Info: Applying patch `verbatim' on input line 30.
-LaTeX Info: Redefining \microtypesetup on input line 30.
+LaTeX Info: Redefining \microtypecontext on input line 31.
+Package microtype Info: Applying patch `item' on input line 31.
+Package microtype Info: Applying patch `toc' on input line 31.
+Package microtype Info: Applying patch `eqnum' on input line 31.
+Package microtype Info: Applying patch `footnote' on input line 31.
+Package microtype Info: Applying patch `verbatim' on input line 31.
+LaTeX Info: Redefining \microtypesetup on input line 31.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -910,13 +913,13 @@ Package microtype Info: No adjustment of character kerning.
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 30.
+Package hyperref Info: Link coloring OFF on input line 31.
 
 (ieee_compsoc_helmet_detection.out) (ieee_compsoc_helmet_detection.out)
 \@outlinefile=\write4
 \openout4 = `ieee_compsoc_helmet_detection.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 48
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 49
 .
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
@@ -926,14 +929,14 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 48
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 49
 .
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 49.
 
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
@@ -942,7 +945,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 49.
 
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -952,14 +955,14 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 4
-8.
+9.
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 48
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 49
 .
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 50
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 51
 .
 
 (C:\Users\moham\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
@@ -969,7 +972,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 81.
+LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 82.
 
 
 Underfull \vbox (badness 7030) has occurred while \output is active []
@@ -979,147 +982,122 @@ oham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 90--92
+Underfull \hbox (badness 10000) in paragraph at lines 91--93
 \T1/ptm/m/n/10.03749 (+20) where $\OML/cmm/m/it/10 b[] \OT1/cmr/m/n/10 = (\OML/
 cmm/m/it/10 x[]; y[]; x[]; y[]\OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10.03749 (+20) de-
 notes a bound-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 90--92
+Underfull \hbox (badness 10000) in paragraph at lines 91--93
 \T1/ptm/m/n/10.03749 (+20) ing box in orig-i-nal im-age co-or-di-nates, $\OML/c
 mm/m/it/10 c[] \OMS/cmsy/m/n/10 2
  []
 
 
-Underfull \hbox (badness 4556) in paragraph at lines 90--92
+Underfull \hbox (badness 4556) in paragraph at lines 91--93
 \OMS/cmsy/m/n/10 f[]\OML/cmm/m/it/10 ; []\OMS/cmsy/m/n/10 g$ \T1/ptm/m/n/10.037
 49 (+20) is the pre-
  []
 
 [2]
-Underfull \hbox (badness 2426) in paragraph at lines 202--204
+Underfull \hbox (badness 2426) in paragraph at lines 203--205
 \T1/ptm/m/n/10.03749 (+20) COCO JSON for-mat in original-image pixel co-or-di-
  []
 
 [3]
-Underfull \hbox (badness 10000) in paragraph at lines 206--207
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
 []\T1/ptm/b/n/10.03749 (+20) Grouped strat-i-fied 70/15/15 split:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 206--207
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
 \T1/ptm/m/n/10.03749 (+20) Im-ages were par-ti-tioned once us-ing
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 206--207
+Underfull \hbox (badness 10000) in paragraph at lines 207--208
 \T1/pcr/m/n/9.03374 StratifiedGroupKFold(n_splits=20,
  []
 
 
-Underfull \hbox (badness 8019) in paragraph at lines 206--207
+Underfull \hbox (badness 8019) in paragraph at lines 207--208
 \T1/pcr/m/n/9.03374 shuffle=True, random_state=42) \T1/ptm/m/n/10.03749 (+20) s
 trat-i-fied
  []
 
 
-Underfull \hbox (badness 3199) in paragraph at lines 238--239
+Underfull \hbox (badness 3199) in paragraph at lines 239--240
 \T1/pcr/m/n/9.03374 weights_backbone=None\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m
 /n/9.03374 num_classes=3 \T1/ptm/m/n/10.03749 (+20) (0: back-
  []
 
 
-Underfull \hbox (badness 5802) in paragraph at lines 238--239
+Underfull \hbox (badness 5802) in paragraph at lines 239--240
 \T1/ptm/m/n/10.03749 (+20) ground, 1: \T1/pcr/m/n/9.03374 helmeted_head\T1/ptm/
 m/n/10.03749 (+20) , 2: \T1/pcr/m/n/9.03374 unhelmeted_head\T1/ptm/m/n/10.03749
  (+20) ),
  []
 
-[4]
-Underfull \hbox (badness 1406) in paragraph at lines 377--378
+[4] [5]
+Underfull \hbox (badness 1406) in paragraph at lines 378--379
 []\T1/ptm/m/n/10.03749 (+20) All three de-tec-tors con-sumed the iden-ti-cal fr
 ozen
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 377--378
+Underfull \hbox (badness 10000) in paragraph at lines 378--379
 \T1/pcr/m/n/9.03374 SHEL5K_processed_v1.0 \T1/ptm/m/n/10.03749 (+20) im-ages, a
 n-no-ta-tions, and
  []
 
 
-Underfull \hbox (badness 5832) in paragraph at lines 377--378
+Underfull \hbox (badness 5832) in paragraph at lines 378--379
 \T1/ptm/m/n/10.03749 (+20) train/validation/test folds. Mas-ter COCO an-no-ta-t
 ions
  []
 
-[5]
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 390
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 391
 .
- [6]
-Underfull \hbox (badness 1735) in paragraph at lines 396--397
+
+Underfull \hbox (badness 1735) in paragraph at lines 397--398
 \T1/ptm/m/n/10.03749 (+20) verged rapidly: RT-DETR-L peaked at epoch 9 (val
  []
 
-<figures/validation_convergence_all.png, id=265, 803.1606pt x 267.6399pt>
+<figures/validation_convergence_all.png, id=260, 803.1606pt x 267.6399pt>
 File: figures/validation_convergence_all.png Graphic file (type png)
 <use figures/validation_convergence_all.png>
 Package pdftex.def Info: figures/validation_convergence_all.png  used on input 
-line 400.
+line 401.
 (pdftex.def)             Requested size: 455.2979pt x 151.71913pt.
-<figures/test_metrics_and_pareto.png, id=271, 807.9786pt x 289.3209pt>
+[6]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./figures/validation_convergence_all.png>]
+<figures/test_metrics_and_pareto.png, id=282, 807.9786pt x 289.3209pt>
 File: figures/test_metrics_and_pareto.png Graphic file (type png)
 <use figures/test_metrics_and_pareto.png>
 Package pdftex.def Info: figures/test_metrics_and_pareto.png  used on input lin
-e 454.
+e 455.
 (pdftex.def)             Requested size: 455.2979pt x 163.03397pt.
-[7] [8 <./figures/validation_convergence_all.png>]
-Underfull \hbox (badness 1502) in paragraph at lines 517--518
-\T1/ptm/m/n/8.03 (+20) repos-i-tory. [On-line]. Avail-able: []$https : / / gith
-ub . com / njvisionpower /
- []
+
+Underfull \vbox (badness 4156) has occurred while \output is active []
+
+ [8]
+Underfull \vbox (badness 4060) has occurred while \output is active []
 
 
-Underfull \hbox (badness 3872) in paragraph at lines 523--524
-[]\T1/ptm/m/n/8.03 (+20) M. Go-choo, ``Safety hel-met de-tec-tion with ex-tende
-d la-bels
- []
+Underfull \vbox (badness 2073) has occurred while \output is active []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 544--545
-[]\T1/ptm/m/n/8.03 (+20) TorchVision, ``\T1/pcr/m/n/8.03 retinanet_resnet50_fpn
-\T1/ptm/m/n/8.03 (+20) : Model
- []
-
-
-Underfull \hbox (badness 3260) in paragraph at lines 574--575
-[]\T1/ptm/m/n/8.03 (+20) Ultralytics, ``RT-DETR trainer source code.'' [On-line
-]. Avail-
- []
-
-
-Underfull \hbox (badness 6380) in paragraph at lines 574--575
-\T1/ptm/m/n/8.03 (+20) able: []$https : / / github . com / ultralytics / ultral
-ytics / blob / main / ultralytics /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 580--581
+ [9 <./figures/test_metrics_and_pareto.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 581--582
 []\T1/ptm/m/n/8.03 (+20) COCO Con-sor-tium, ``\T1/pcr/m/n/8.03 pycocotools.coco
 eval.COCOeval
  []
 
-
-Underfull \hbox (badness 2042) in paragraph at lines 580--581
-\T1/ptm/m/n/8.03 (+20) cocoapi / blob / master / PythonAPI / pycocotools / coco
-eval . py$[] (ac-cessed
- []
-
-
-Underfull \vbox (badness 3525) has occurred while \output is active []
-
- [9 <./figures/test_metrics_and_pareto.png>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1131,22 +1109,30 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[leftcolumn badness]: 10000 on 21.71303pt
-[rightcolumn badness]: 10000 on 21.71303pt
-[leftcolumn badness]: 10000 on 21.71303pt
-[rightcolumn badness]: 10000 on 21.71303pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
+[leftcolumn badness]: 1000000 on 8.73262pt
+[rightcolumn badness]: 1000000 on 8.73262pt
 - LAST -
-Extra skip:0.30112pt
-Left:11.24199pt/1.73842pt
-Right:11.24199pt/1.4373pt
-Split: 12.13786pt
-Output:12.13786pt
+Extra skip:9.33485pt
+Left:264.18663pt/1.73842pt
+Right:255.1529pt/1.4373pt
+Split: 264.56563pt
+Output:264.56563pt
 Pageshrink: 0.0pt
 Pagestretch: 0.0pt
 @colht:652.03537pt
-FLUSHEND [output]: 12.13786pt
-FLUSHEND [leftcolumn badness]: 10000
-FUSHEND [rightcolumn badness]: 10000
+FLUSHEND [output]: 264.56563pt
+FLUSHEND [leftcolumn badness]: 0
+FUSHEND [rightcolumn badness]: 6016
 [10] (ieee_compsoc_helmet_detection.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1157,11 +1143,11 @@ hanged.
 (rerunfilecheck)             Checksum: 2F8B368A7471AA47CBF443E581291E4C;4554.
  ) 
 Here is how much of TeX's memory you used:
- 25853 strings out of 474486
- 484399 string characters out of 5743754
- 1962542 words of memory out of 5000000
- 47134 multiletter control sequences out of 15000+600000
- 720468 words of font info for 505 fonts, out of 8000000 for 9000
+ 25903 strings out of 474486
+ 485251 string characters out of 5743754
+ 1979542 words of memory out of 5000000
+ 47155 multiletter control sequences out of 15000+600000
+ 722144 words of font info for 522 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,14n,87p,1680b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
@@ -1182,9 +1168,9 @@ fb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a
 i8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utm
 r8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on ieee_compsoc_helmet_detection.pdf (10 pages, 720355 bytes).
+Output written on ieee_compsoc_helmet_detection.pdf (10 pages, 733658 bytes).
 PDF statistics:
- 414 PDF objects out of 1000 (max. 8388607)
+ 459 PDF objects out of 1000 (max. 8388607)
  91 named destinations out of 1000 (max. 500000)
  100031 words of extra memory for PDF output out of 106986 (max. 10000000)
 

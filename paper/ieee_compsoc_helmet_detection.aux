@@ -53,15 +53,16 @@
 \citation{tv_models}
 \citation{tv_retinanet,tv_retinanet_src}
 \citation{he2019}
-\citation{ultralytics_v8_v11}
-\citation{ultralytics_v10_v11}
-\citation{ultralytics_yolo11}
-\citation{li2020}
+\citation{liu2016}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Proposed Object Detection Architectures}{4}{section.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}CNN-Based Object Detectors}{4}{subsection.5.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces CNN-Based Detector Candidate Comparison (Published COCO val2017 Reference Values)}}{4}{table.4}\protected@file@percent }
 \newlabel{tab:cnn_comp}{{4}{4}{CNN-Based Detector Candidate Comparison (Published COCO val2017 Reference Values)}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}YOLO-Based Object Detectors}{4}{subsection.5.2}\protected@file@percent }
+\citation{ultralytics_v8_v11}
+\citation{ultralytics_v10_v11}
+\citation{ultralytics_yolo11}
+\citation{li2020}
 \citation{ultralytics_yolo11}
 \citation{lin2014coco,ultralytics_yolo11}
 \citation{ultralytics_yolo26}
@@ -75,44 +76,42 @@
 \newlabel{tab:yolo_comp}{{5}{5}{YOLO Family Small-Variant Comparison (COCO val2017 at $640\times 640$)}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Published YOLO11 Scale Benchmarks on COCO at $640\times 640$~\cite  {ultralytics_yolo11}}}{5}{table.6}\protected@file@percent }
 \newlabel{tab:yolo11_scales}{{6}{5}{Published YOLO11 Scale Benchmarks on COCO at $640\times 640$~\cite {ultralytics_yolo11}}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Transformer-Based Object Detectors}{5}{subsection.5.3}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Transformer-Based Detector Candidate Comparison (Published COCO Reference Values)}}{5}{table.7}\protected@file@percent }
 \newlabel{tab:trans_comp}{{7}{5}{Transformer-Based Detector Candidate Comparison (Published COCO Reference Values)}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Transformer-Based Object Detectors}{5}{subsection.5.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Cross-Family Architectural Comparison}{5}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation and Evaluation Protocol}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Shared Data Representation and Preprocessing}{5}{subsection.6.1}\protected@file@percent }
 \citation{ultralytics_rtdetr_src}
 \citation{lin2014coco,padilla2021,cocoeval_src}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Simplified forward paths of the three selected detectors: (A) RetinaNet-R50-FPN trained from random initialization, (B) COCO-pretrained YOLO11s, and (C) COCO-pretrained RT-DETR-L.}}{6}{figure.3}\protected@file@percent }
-\newlabel{fig:arch}{{3}{6}{Simplified forward paths of the three selected detectors: (A) RetinaNet-R50-FPN trained from random initialization, (B) COCO-pretrained YOLO11s, and (C) COCO-pretrained RT-DETR-L}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Architectural Differences and Initialization Settings of the Three Selected Detectors (Base Parameter Counts; Final Two-Class Counts Measured Directly)}}{6}{table.8}\protected@file@percent }
-\newlabel{tab:arch_summary}{{8}{6}{Architectural Differences and Initialization Settings of the Three Selected Detectors (Base Parameter Counts; Final Two-Class Counts Measured Directly)}{table.8}{}}
+\citation{fvcore}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation and Evaluation Protocol}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Shared Data Representation and Preprocessing}{6}{subsection.6.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Training Protocol}{6}{subsection.6.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Evaluation Metrics, Thresholding, and Runtime Profiling}{6}{subsection.6.3}\protected@file@percent }
-\citation{fvcore}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results and Discussion}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Validation Convergence}{6}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Locked SHEL5K Test-Set Detection Performance}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Simplified forward paths of the three selected detectors: (A) RetinaNet-R50-FPN trained from random initialization, (B) COCO-pretrained YOLO11s, and (C) COCO-pretrained RT-DETR-L.}}{7}{figure.3}\protected@file@percent }
+\newlabel{fig:arch}{{3}{7}{Simplified forward paths of the three selected detectors: (A) RetinaNet-R50-FPN trained from random initialization, (B) COCO-pretrained YOLO11s, and (C) COCO-pretrained RT-DETR-L}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Architectural Differences and Initialization Settings of the Three Selected Detectors (Base Parameter Counts; Final Two-Class Counts Measured Directly)}}{7}{table.8}\protected@file@percent }
+\newlabel{tab:arch_summary}{{8}{7}{Architectural Differences and Initialization Settings of the Three Selected Detectors (Base Parameter Counts; Final Two-Class Counts Measured Directly)}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Validation convergence across training epochs on SHEL5K: (a) validation \texttt  {mAP@50--95} with selected best checkpoints marked; (b) validation \texttt  {mAP@50}. COCO-pretrained RT-DETR-L (ep~9) and YOLO11s (ep~38) converge far faster than randomly initialized RetinaNet-R50-FPN (ep~94/100).}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:val_conv}{{4}{7}{Validation convergence across training epochs on SHEL5K: (a) validation \texttt {mAP@50--95} with selected best checkpoints marked; (b) validation \texttt {mAP@50}. COCO-pretrained RT-DETR-L (ep~9) and YOLO11s (ep~38) converge far faster than randomly initialized RetinaNet-R50-FPN (ep~94/100)}{figure.4}{}}
 \citation{gochoo2022}
 \citation{ultralytics_license}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Experimental Results and Discussion}{7}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Validation Convergence}{7}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Locked SHEL5K Test-Set Detection Performance}{7}{subsection.7.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Efficiency, Model Size, and Runtime Trade-Offs}{7}{subsection.7.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and Practical Considerations}{7}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{7}{section.9}\protected@file@percent }
 \bibcite{ilo2022}{1}
 \bibcite{sun2024}{2}
 \bibcite{pagire2025}{3}
 \bibcite{rahaman2026}{4}
 \bibcite{shen2021}{5}
 \bibcite{liu2021}{6}
-\bibcite{barlybayev2026}{7}
-\bibcite{chen2016}{8}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Validation convergence across training epochs on SHEL5K: (a) validation \texttt  {mAP@50--95} with selected best checkpoints marked; (b) validation \texttt  {mAP@50}. COCO-pretrained RT-DETR-L (ep~9) and YOLO11s (ep~38) converge far faster than randomly initialized RetinaNet-R50-FPN (ep~94/100).}}{8}{figure.4}\protected@file@percent }
-\newlabel{fig:val_conv}{{4}{8}{Validation convergence across training epochs on SHEL5K: (a) validation \texttt {mAP@50--95} with selected best checkpoints marked; (b) validation \texttt {mAP@50}. COCO-pretrained RT-DETR-L (ep~9) and YOLO11s (ep~38) converge far faster than randomly initialized RetinaNet-R50-FPN (ep~94/100)}{figure.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Primary Locked SHEL5K Test-Set Detection Results (753 Images, 3,057 Heads; H = Helmeted Head, U = Unhelmeted Head; Exploratory Single-Seed Run, Seed 42)}}{8}{table.9}\protected@file@percent }
 \newlabel{tab:res_primary}{{9}{8}{Primary Locked SHEL5K Test-Set Detection Results (753 Images, 3,057 Heads; H = Helmeted Head, U = Unhelmeted Head; Exploratory Single-Seed Run, Seed 42)}{table.9}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Efficiency, Model Size, Training Cost, and End-to-End Runtime on NVIDIA Tesla T4 (Batch Size 1, 50 Warm-Ups, 200 Timed Images)}}{8}{table.10}\protected@file@percent }
-\newlabel{tab:res_eff}{{10}{8}{Efficiency, Model Size, Training Cost, and End-to-End Runtime on NVIDIA Tesla T4 (Batch Size 1, 50 Warm-Ups, 200 Timed Images)}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Efficiency, Model Size, and Runtime Trade-Offs}{8}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and Practical Considerations}{8}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{8}{section.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{8}{section*.1}\protected@file@percent }
+\bibcite{barlybayev2026}{7}
+\bibcite{chen2016}{8}
 \bibcite{wu2019}{9}
 \bibcite{nath2020}{10}
 \bibcite{wang2021}{11}
@@ -129,6 +128,10 @@
 \bibcite{lin2017focal}{22}
 \bibcite{he2016}{23}
 \bibcite{lin2017fpn}{24}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Efficiency, Model Size, Training Cost, and End-to-End Runtime on NVIDIA Tesla T4 (Batch Size 1, 50 Warm-Ups, 200 Timed Images)}}{9}{table.10}\protected@file@percent }
+\newlabel{tab:res_eff}{{10}{9}{Efficiency, Model Size, Training Cost, and End-to-End Runtime on NVIDIA Tesla T4 (Batch Size 1, 50 Warm-Ups, 200 Timed Images)}{table.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Locked SHEL5K test-set comparison: (a) primary detection metrics across all three workflows; (b) accuracy (\texttt  {mAP@50--95}) versus end-to-end throughput (FPS on NVIDIA Tesla~T4, batch size 1), with bubble area proportional to parameter count.}}{9}{figure.5}\protected@file@percent }
+\newlabel{fig:test_pareto}{{5}{9}{Locked SHEL5K test-set comparison: (a) primary detection metrics across all three workflows; (b) accuracy (\texttt {mAP@50--95}) versus end-to-end throughput (FPS on NVIDIA Tesla~T4, batch size 1), with bubble area proportional to parameter count}{figure.5}{}}
 \bibcite{tv_models}{25}
 \bibcite{tv_retinanet}{26}
 \bibcite{tv_retinanet_src}{27}
@@ -145,6 +148,4 @@
 \bibcite{cocoeval_src}{38}
 \bibcite{fvcore}{39}
 \bibcite{ultralytics_license}{40}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Locked SHEL5K test-set comparison: (a) primary detection metrics across all three workflows; (b) accuracy (\texttt  {mAP@50--95}) versus end-to-end throughput (FPS on NVIDIA Tesla~T4, batch size 1), with bubble area proportional to parameter count.}}{9}{figure.5}\protected@file@percent }
-\newlabel{fig:test_pareto}{{5}{9}{Locked SHEL5K test-set comparison: (a) primary detection metrics across all three workflows; (b) accuracy (\texttt {mAP@50--95}) versus end-to-end throughput (FPS on NVIDIA Tesla~T4, batch size 1), with bubble area proportional to parameter count}{figure.5}{}}
 \gdef \@abspage@last{10}
