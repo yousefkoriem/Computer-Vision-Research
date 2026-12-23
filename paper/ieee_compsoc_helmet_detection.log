@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 17:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.12.20)  23 DEC 2026 02:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -972,7 +972,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 81.
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 7030) has occurred while \output is active []
 
  [1{C:/Users/moham/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/m
 oham/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
@@ -997,118 +997,129 @@ Underfull \hbox (badness 4556) in paragraph at lines 90--92
 49 (+20) is the pre-
  []
 
-[2] [3]
-Underfull \hbox (badness 1515) in paragraph at lines 208--209
-\T1/ptm/m/n/10.03749 (+20) are par-ti-tioned into a grouped, ap-prox-i-mately
+[2]
+Underfull \hbox (badness 2426) in paragraph at lines 202--204
+\T1/ptm/m/n/10.03749 (+20) COCO JSON for-mat in original-image pixel co-or-di-
+ []
+
+[3]
+Underfull \hbox (badness 10000) in paragraph at lines 206--207
+[]\T1/ptm/b/n/10.03749 (+20) Grouped strat-i-fied 70/15/15 split:
  []
 
 
-Underfull \hbox (badness 3240) in paragraph at lines 208--209
-\T1/ptm/m/n/10.03749 (+20) (\T1/pcr/m/n/10.03749 helmeted_head \T1/ptm/m/n/10.0
-3749 (+20) only, \T1/pcr/m/n/10.03749 unhelmeted_head
+Underfull \hbox (badness 10000) in paragraph at lines 206--207
+\T1/ptm/m/n/10.03749 (+20) Im-ages were par-ti-tioned once us-ing
  []
 
 
-Underfull \hbox (badness 3199) in paragraph at lines 240--241
+Underfull \hbox (badness 10000) in paragraph at lines 206--207
+\T1/pcr/m/n/9.03374 StratifiedGroupKFold(n_splits=20,
+ []
+
+
+Underfull \hbox (badness 8019) in paragraph at lines 206--207
+\T1/pcr/m/n/9.03374 shuffle=True, random_state=42) \T1/ptm/m/n/10.03749 (+20) s
+trat-i-fied
+ []
+
+
+Underfull \hbox (badness 3199) in paragraph at lines 238--239
 \T1/pcr/m/n/9.03374 weights_backbone=None\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m
 /n/9.03374 num_classes=3 \T1/ptm/m/n/10.03749 (+20) (0: back-
  []
 
 
-Underfull \hbox (badness 5802) in paragraph at lines 240--241
+Underfull \hbox (badness 5802) in paragraph at lines 238--239
 \T1/ptm/m/n/10.03749 (+20) ground, 1: \T1/pcr/m/n/9.03374 helmeted_head\T1/ptm/
 m/n/10.03749 (+20) , 2: \T1/pcr/m/n/9.03374 unhelmeted_head\T1/ptm/m/n/10.03749
  (+20) ),
  []
 
-[4] [5]
-Underfull \hbox (badness 10000) in paragraph at lines 391--392
-[]\T1/ptm/m/n/10.03749 (+20) All saved pre-dic-tions are scored with
+[4]
+Underfull \hbox (badness 1406) in paragraph at lines 377--378
+[]\T1/ptm/m/n/10.03749 (+20) All three de-tec-tors con-sumed the iden-ti-cal fr
+ozen
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 391--392
-\T1/pcr/m/n/10.03749 pycocotools.cocoeval.COCOeval \T1/ptm/m/n/10.03749 (+20) i
-n bounding-
+Underfull \hbox (badness 10000) in paragraph at lines 377--378
+\T1/pcr/m/n/9.03374 SHEL5K_processed_v1.0 \T1/ptm/m/n/10.03749 (+20) im-ages, a
+n-no-ta-tions, and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-[]\T1/ptm/m/n/10.03749 (+20) For mAP eval-u-a-tion, pre-dic-tions are re-
+Underfull \hbox (badness 5832) in paragraph at lines 377--378
+\T1/ptm/m/n/10.03749 (+20) train/validation/test folds. Mas-ter COCO an-no-ta-t
+ions
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-\T1/ptm/m/n/10.03749 (+20) tained down to con-fi-dence $\OT1/cmr/m/n/10 0\OML/c
-mm/m/it/10 :\OT1/cmr/m/n/10 001$ \T1/ptm/m/n/10.03749 (+20) and capped
+[5]
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 390
+.
+ [6]
+Underfull \hbox (badness 1735) in paragraph at lines 396--397
+\T1/ptm/m/n/10.03749 (+20) verged rapidly: RT-DETR-L peaked at epoch 9 (val
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-\T1/ptm/m/n/10.03749 (+20) at 300 de-tec-tions per im-age (TorchVi-sion:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-\T1/pcr/m/n/10.03749 score_thresh=0.001\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n
-/10.03749 nms_thresh=0.7\T1/ptm/m/n/10.03749 (+20) ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-\T1/pcr/m/n/10.03749 detections_per_img=300\T1/ptm/m/n/10.03749 (+20) ; Ul-tr-a
--lyt-ics:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 393--394
-\T1/pcr/m/n/10.03749 conf=0.001\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n/10.0374
-9 iou=0.7\T1/ptm/m/n/10.03749 (+20) , \T1/pcr/m/n/10.03749 agnostic_nms=False\T
-1/ptm/m/n/10.03749 (+20) ,
- []
-
-[6]
-Underfull \hbox (badness 1502) in paragraph at lines 457--458
+<figures/validation_convergence_all.png, id=265, 803.1606pt x 267.6399pt>
+File: figures/validation_convergence_all.png Graphic file (type png)
+<use figures/validation_convergence_all.png>
+Package pdftex.def Info: figures/validation_convergence_all.png  used on input 
+line 400.
+(pdftex.def)             Requested size: 455.2979pt x 151.71913pt.
+<figures/test_metrics_and_pareto.png, id=271, 807.9786pt x 289.3209pt>
+File: figures/test_metrics_and_pareto.png Graphic file (type png)
+<use figures/test_metrics_and_pareto.png>
+Package pdftex.def Info: figures/test_metrics_and_pareto.png  used on input lin
+e 454.
+(pdftex.def)             Requested size: 455.2979pt x 163.03397pt.
+[7] [8 <./figures/validation_convergence_all.png>]
+Underfull \hbox (badness 1502) in paragraph at lines 517--518
 \T1/ptm/m/n/8.03 (+20) repos-i-tory. [On-line]. Avail-able: []$https : / / gith
 ub . com / njvisionpower /
  []
 
 
-Underfull \hbox (badness 3872) in paragraph at lines 463--464
+Underfull \hbox (badness 3872) in paragraph at lines 523--524
 []\T1/ptm/m/n/8.03 (+20) M. Go-choo, ``Safety hel-met de-tec-tion with ex-tende
 d la-bels
  []
 
-[7]
-Underfull \hbox (badness 10000) in paragraph at lines 484--485
+
+Underfull \hbox (badness 10000) in paragraph at lines 544--545
 []\T1/ptm/m/n/8.03 (+20) TorchVision, ``\T1/pcr/m/n/8.03 retinanet_resnet50_fpn
 \T1/ptm/m/n/8.03 (+20) : Model
  []
 
 
-Underfull \hbox (badness 3260) in paragraph at lines 514--515
+Underfull \hbox (badness 3260) in paragraph at lines 574--575
 []\T1/ptm/m/n/8.03 (+20) Ultralytics, ``RT-DETR trainer source code.'' [On-line
 ]. Avail-
  []
 
 
-Underfull \hbox (badness 6380) in paragraph at lines 514--515
+Underfull \hbox (badness 6380) in paragraph at lines 574--575
 \T1/ptm/m/n/8.03 (+20) able: []$https : / / github . com / ultralytics / ultral
 ytics / blob / main / ultralytics /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 520--521
+Underfull \hbox (badness 10000) in paragraph at lines 580--581
 []\T1/ptm/m/n/8.03 (+20) COCO Con-sor-tium, ``\T1/pcr/m/n/8.03 pycocotools.coco
 eval.COCOeval
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 520--521
+Underfull \hbox (badness 2042) in paragraph at lines 580--581
 \T1/ptm/m/n/8.03 (+20) cocoapi / blob / master / PythonAPI / pycocotools / coco
 eval . py$[] (ac-cessed
  []
 
+
+Underfull \vbox (badness 3525) has occurred while \output is active []
+
+ [9 <./figures/test_metrics_and_pareto.png>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1120,35 +1131,39 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
+[leftcolumn badness]: 10000 on 21.71303pt
+[rightcolumn badness]: 10000 on 21.71303pt
+[leftcolumn badness]: 10000 on 21.71303pt
+[rightcolumn badness]: 10000 on 21.71303pt
 - LAST -
-Extra skip:0.0pt
-Left:310.32158pt/1.73842pt
-Right:310.32158pt/1.4373pt
-Split: 309.71745pt
-Output:309.71745pt
+Extra skip:0.30112pt
+Left:11.24199pt/1.73842pt
+Right:11.24199pt/1.4373pt
+Split: 12.13786pt
+Output:12.13786pt
 Pageshrink: 0.0pt
 Pagestretch: 0.0pt
 @colht:652.03537pt
-FLUSHEND [output]: 309.71745pt
-FLUSHEND [leftcolumn badness]: 0
-FUSHEND [rightcolumn badness]: 0
-[8] (ieee_compsoc_helmet_detection.aux)
+FLUSHEND [output]: 12.13786pt
+FLUSHEND [leftcolumn badness]: 10000
+FUSHEND [rightcolumn badness]: 10000
+[10] (ieee_compsoc_helmet_detection.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `ieee_compsoc_helmet_detection.out' has not c
 hanged.
-(rerunfilecheck)             Checksum: E93576775E0FD3A61DCB367992F5A8E7;3577.
+(rerunfilecheck)             Checksum: 2F8B368A7471AA47CBF443E581291E4C;4554.
  ) 
 Here is how much of TeX's memory you used:
- 25760 strings out of 474486
- 482467 string characters out of 5743754
+ 25853 strings out of 474486
+ 484399 string characters out of 5743754
  1962542 words of memory out of 5000000
- 47068 multiletter control sequences out of 15000+600000
- 713999 words of font info for 482 fonts, out of 8000000 for 9000
+ 47134 multiletter control sequences out of 15000+600000
+ 720468 words of font info for 505 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,87p,1650b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,14n,87p,1680b,815s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmmi7.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/pu
@@ -1156,17 +1171,20 @@ blic/amsfonts/cm/cmr10.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmr7.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX
 /fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/moham/AppData/Local/Programs
 /MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/moham/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/moham/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/moh
-am/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/m
-oham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users
-/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users
-/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/User
-s/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/User
-s/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on ieee_compsoc_helmet_detection.pdf (8 pages, 265192 bytes).
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/moham/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/moh
+am/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/U
+sers/moham/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.p
+fb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a
+.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr
+8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb
+8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb
+i8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utm
+r8a.pfb><C:/Users/moham/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utm
+ri8a.pfb>
+Output written on ieee_compsoc_helmet_detection.pdf (10 pages, 720355 bytes).
 PDF statistics:
- 366 PDF objects out of 1000 (max. 8388607)
- 83 named destinations out of 1000 (max. 500000)
- 94869 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 414 PDF objects out of 1000 (max. 8388607)
+ 91 named destinations out of 1000 (max. 500000)
+ 100031 words of extra memory for PDF output out of 106986 (max. 10000000)
 

@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.253",
+  "pycocotools": "2.0.11",
+  "fvcore": "0.1.5.post20221221",
+  "numpy": "2.4.6",
+  "opencv": "5.1.0.95",
+  "pillow": "13.0.0",
+  "pandas": "2.2.3",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "dataset_info": "Dataset: SHEL5K_processed_v1.0\nSource: Mendeley Data 10.17632/9rcv8mm682.4, Version 4\nLicense: CC BY 4.0\nRaw archive SHA-256: dfba1d3ce01af69d791020cdfdfdbc25904b41724d11160361e7a4cd164e7a7a\nImages discovered in archive: 5000\nImages with usable XML pairs before deduplication: 5000\nExact duplicate files removed: 0\nUnique images after exact deduplication: 5000\nConnected pHash groups (Hamming <= 8): 4890\nGroups containing multiple images: 104\nAutomatically excluded images: 0\nManually excluded images (removed from unique set): 0\nEXIF-rotated images (transposed / kept raw to match XML): 0 / 0\nFinal images: 5000\nhelmeted_head boxes: 16048\nunhelmeted_head boxes: 6120\nSplit rule: StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=42)\nFold mapping: 0-13 train, 14-16 val, 17-19 test\nPackage versions: {\"ImageHash\": \"5.0.3\", \"Pillow\": \"13.0.0\", \"PyYAML\": \"6.0.5\", \"numpy\": \"2.4.6\", \"opencv-python-headless\": \"5.1.0.95\", \"pandas\": \"2.2.3\", \"pycocotools\": \"2.0.11\", \"python\": \"3.13.18\", \"scikit-learn\": \"1.6.1\"}\n\nPer-split counts:\ntrain: 3497 images; 15782 boxes (helmeted=11397, unhelmeted=4385); presence={'both': 498, 'helmeted_only': 2662, 'neither': 30, 'unhelmeted_only': 307}\nval: 750 images; 3329 boxes (helmeted=2339, unhelmeted=990); presence={'helmeted_only': 553, 'unhelmeted_only': 69, 'both': 122, 'neither': 6}\ntest: 753 images; 3057 boxes (helmeted=2312, unhelmeted=745); presence={'helmeted_only': 597, 'both': 94, 'unhelmeted_only': 53, 'neither': 9}\n"
+}

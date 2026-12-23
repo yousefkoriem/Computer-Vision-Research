@@ -1,0 +1,48 @@
+model: Ultralytics RT-DETR-L, pretrained rtdetr-l.pt (COCO)
+run: full
+dataset_version: Dataset: SHEL5K_processed_v1.0
+selected_epoch: 9
+best_val_mAP50-95 (Ultralytics): 0.6332
+stopping_epoch: 29
+training_time_hours (completed epochs): 3.37
+batch_used: 16
+device_used: 0,1
+gpu: 2x Tesla T4
+versions: python 3.13.16, torch 2.11.0+cu130, ultralytics 8.4.253, albumentations 2.0.8
+augmentation: A.RandomBrightnessContrast(0.2, 0.2, p=0.5) plus the flip/translate/scale below
+data: /kaggle/tmp/processed_dataset/dataset.yaml
+epochs: 100
+patience: 20
+imgsz: 640
+batch: 16
+seed: 42
+cache: ram
+deterministic: False
+amp: False
+optimizer: AdamW
+lr0: 0.0001
+lrf: 0.01
+momentum: 0.9
+weight_decay: 0.0001
+warmup_epochs: 3
+warmup_bias_lr: 0.0
+fliplr: 0.5
+translate: 0.1
+scale: 0.2
+hsv_h: 0.0
+hsv_s: 0.0
+hsv_v: 0.0
+mosaic: 0.0
+mixup: 0.0
+cutmix: 0.0
+copy_paste: 0.0
+degrees: 0.0
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+bgr: 0.0
+erasing: 0.0
+close_mosaic: 0
+device: [0, 1]
+workers: 2
+save_dir: /kaggle/tmp/runs/rtdetr

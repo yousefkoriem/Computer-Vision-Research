@@ -14,16 +14,11 @@ wheels/
 # Virtual environments
 .venv
 
-# Datasets, artifacts, saved models & training outputs (stored on Google Drive for Colab)
-data/
-artifacts/
-models/
-outputs/
-*.pt
-
 # LaTeX build artifacts
 paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
+
+drive-*

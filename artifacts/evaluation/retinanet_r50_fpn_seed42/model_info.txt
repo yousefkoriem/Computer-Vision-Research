@@ -1,0 +1,11 @@
+Dataset version: Dataset: SHEL5K_processed_v1.0
+Seed: 42
+Model: torchvision retinanet_resnet50_fpn from common.build_retinanet() (random init, 3 classes, 5 layers, 640)
+Optimizer: SGD momentum=0.9 weight_decay=0.0001 grad_clip=10.0, AMP on
+Schedule: 5-epoch warmup + cosine to 0.01x over 100 epochs
+CHANGED MID-RUN: before epoch 67: Google Colab, 1x T4, batch 8, base_lr 0.005. From epoch 67: Kaggle, 2x T4 DDP, batch 8 per GPU (16 total), base_lr 0.01.
+Epochs (selected / stopped): 94 / 100
+Best val mAP@50-95: 0.51500
+Versions (Kaggle part): python=3.13.16, torch=2.11.0+cu130, torchvision=0.26.0+cu130, albumentations=2.0.8
+GPU: 2x Tesla T4
+Training time: 471.6 min
