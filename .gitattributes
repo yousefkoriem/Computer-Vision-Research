@@ -1,3 +1,7 @@
+artifacts/saved_models/**/best_model.pt filter=lfs diff=lfs merge=lfs -text
+artifacts/saved_models/**/last_model.pt filter=lfs diff=lfs merge=lfs -text
+artifacts/saved_models/**/best_model.pth filter=lfs diff=lfs merge=lfs -text
+artifacts/saved_models/**/last_model.pth filter=lfs diff=lfs merge=lfs -text
 artifacts/saved_models/**/*.pt filter=lfs diff=lfs merge=lfs -text
 artifacts/saved_models/**/*.pth filter=lfs diff=lfs merge=lfs -text
 artifacts/evaluation/**/*_predictions.json filter=lfs diff=lfs merge=lfs -text
