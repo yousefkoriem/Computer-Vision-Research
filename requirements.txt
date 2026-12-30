@@ -40,7 +40,7 @@ nest-asyncio2==1.7.4
 networkx==3.7
 numpy==2.5.5
 nvidia-ml-py==13.620.70
-opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
 packaging==26.4
 pandas==3.1.2
 parso==0.8.8

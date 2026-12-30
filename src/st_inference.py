@@ -8,12 +8,11 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-import cv2
 import numpy as np
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
@@ -67,16 +66,24 @@ CLASS_COLORS = {1: (22, 163, 74), 2: (220, 38, 38)}  # Green = helmeted, Red = u
 
 
 def letterbox_rgb(img_rgb: np.ndarray, size: int = IMG_SIZE) -> Tuple[np.ndarray, float, Tuple[float, float]]:
-    """640x640 aspect-ratio-preserving letterbox with RGB(114,114,114) padding and INTER_LINEAR."""
+    """640x640 aspect-ratio-preserving letterbox with RGB(114,114,114) padding and bilinear interpolation."""
     h, w = img_rgb.shape[:2]
     scale = min(size / h, size / w)
     new_w, new_h = int(round(w * scale)), int(round(h * scale))
     pad_w = (size - new_w) / 2.0
     pad_h = (size - new_h) / 2.0
-    resized = cv2.resize(img_rgb, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
     top, bottom = int(round(pad_h - 0.1)), int(round(pad_h + 0.1))
     left, right = int(round(pad_w - 0.1)), int(round(pad_w + 0.1))
-    padded = cv2.copyMakeBorder(resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=PAD_RGB)
+    try:
+        import cv2
+
+        resized = cv2.resize(img_rgb, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+        padded = cv2.copyMakeBorder(resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=PAD_RGB)
+    except ImportError:
+        resized_pil = Image.fromarray(img_rgb).resize((new_w, new_h), Image.Resampling.BILINEAR)
+        canvas = Image.new("RGB", (new_w + left + right, new_h + top + bottom), PAD_RGB)
+        canvas.paste(resized_pil, (left, top))
+        padded = np.asarray(canvas)
     return padded, scale, (float(left), float(top))
 
 
@@ -217,17 +224,34 @@ def run_inference(model_key: str, pil_image: Image.Image, conf_thresh: float) ->
     annotated = rgb.copy()
     thickness = max(2, int(round(min(orig_h, orig_w) / 280)))
     font_scale = max(0.45, min(orig_h, orig_w) / 1100.0)
-    for d in detections:
-        col = CLASS_COLORS[d["class_id"]]
-        cv2.rectangle(annotated, (d["x1"], d["y1"]), (d["x2"], d["y2"]), col, thickness)
-        tag = f"{'Helmet' if d['class_id'] == 1 else 'No Helmet'} {d['confidence']:.2f}"
-        (tw, th), _ = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
-        y_top = max(0, d["y1"] - th - 6)
-        cv2.rectangle(annotated, (d["x1"], y_top), (d["x1"] + tw + 6, y_top + th + 6), col, -1)
-        cv2.putText(
-            annotated, tag, (d["x1"] + 3, y_top + th + 2),
-            cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 1, cv2.LINE_AA
-        )
+    try:
+        import cv2
+
+        for d in detections:
+            col = CLASS_COLORS[d["class_id"]]
+            cv2.rectangle(annotated, (d["x1"], d["y1"]), (d["x2"], d["y2"]), col, thickness)
+            tag = f"{'Helmet' if d['class_id'] == 1 else 'No Helmet'} {d['confidence']:.2f}"
+            (tw, th), _ = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
+            y_top = max(0, d["y1"] - th - 6)
+            cv2.rectangle(annotated, (d["x1"], y_top), (d["x1"] + tw + 6, y_top + th + 6), col, -1)
+            cv2.putText(
+                annotated, tag, (d["x1"] + 3, y_top + th + 2),
+                cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 1, cv2.LINE_AA
+            )
+    except ImportError:
+        canvas = Image.fromarray(annotated)
+        draw = ImageDraw.Draw(canvas)
+        font = ImageFont.load_default()
+        for d in detections:
+            col = CLASS_COLORS[d["class_id"]]
+            draw.rectangle([d["x1"], d["y1"], d["x2"], d["y2"]], outline=col, width=thickness)
+            tag = f"{'Helmet' if d['class_id'] == 1 else 'No Helmet'} {d['confidence']:.2f}"
+            tb = draw.textbbox((0, 0), tag, font=font)
+            tw, th = tb[2] - tb[0], tb[3] - tb[1]
+            y_top = max(0, d["y1"] - th - 6)
+            draw.rectangle([d["x1"], y_top, d["x1"] + tw + 6, y_top + th + 6], fill=col)
+            draw.text((d["x1"] + 3, y_top + 2), tag, fill=(255, 255, 255), font=font)
+        annotated = np.asarray(canvas)
 
     df = pd.DataFrame(detections)
     if not df.empty:
