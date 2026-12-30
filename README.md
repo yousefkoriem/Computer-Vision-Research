@@ -2,7 +2,7 @@
 
 <p align="left">
   <a href="https://computer-vision-research-g3-wed.streamlit.app/"><img src="https://img.shields.io/badge/Live_Dashboard-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Streamlit Dashboard" /></a>
-  <a href="https://yousefkoriem.github.io/Computer-Vision-Research/"><img src="https://img.shields.io/badge/Project_Pages-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=38bdf8" alt="GitHub Pages" /></a>
+  <a href="https://yousefkoriem.is-a.dev/Computer-Vision-Research/"><img src="https://img.shields.io/badge/Project_Pages-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=38bdf8" alt="GitHub Pages" /></a>
   <a href="paper/ieee_compsoc_helmet_detection.pdf"><img src="https://img.shields.io/badge/Paper-IEEE_PDF-00629b?style=for-the-badge&logo=ieee&logoColor=white" alt="IEEE Paper PDF" /></a>
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/YOLO11_%7C_RT--DETR-Ultralytics-00ffff?style=for-the-badge&logoColor=black" alt="Ultralytics" />
