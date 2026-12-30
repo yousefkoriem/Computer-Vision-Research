@@ -2,10 +2,11 @@
 
 <p align="left">
   <a href="https://computer-vision-research-g3-wed.streamlit.app/"><img src="https://img.shields.io/badge/Live_Dashboard-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Streamlit Dashboard" /></a>
+  <a href="https://yousefkoriem.github.io/Computer-Vision-Research/"><img src="https://img.shields.io/badge/Project_Pages-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=38bdf8" alt="GitHub Pages" /></a>
   <a href="paper/ieee_compsoc_helmet_detection.pdf"><img src="https://img.shields.io/badge/Paper-IEEE_PDF-00629b?style=for-the-badge&logo=ieee&logoColor=white" alt="IEEE Paper PDF" /></a>
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/YOLO11_%7C_RT--DETR-Ultralytics-00ffff?style=for-the-badge&logoColor=black" alt="Ultralytics" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://github.com/yousefkoriem/Computer-Vision-Research/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 A practical, head-level **Personal Protective Equipment (PPE)** compliance object detection benchmark on the **SHEL5K** construction safety dataset, comparing **RetinaNet-R50-FPN**, **YOLO11s**, and **RT-DETR-L**—complete with a compiled **IEEE Computer Society paper** and an interactive **6-page Streamlit research dashboard**.
@@ -106,7 +107,7 @@ streamlit run app.py
 
 | Name | Student ID |
 | :--- | :---: |
-| **Yousef Koriem (Yousef Khaled)** | `230399` |
+| **Yousef Khaled** | `230399` |
 | **Ahmed Maher** | `230429` |
 | **Yousef Rady** | `230400` |
 | **Farah Ahmed** | `230238` |
@@ -114,4 +115,4 @@ streamlit run app.py
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](https://github.com/yousefkoriem/Computer-Vision-Research/blob/master/LICENSE).

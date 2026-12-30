@@ -1,0 +1,16 @@
+title: Safety Helmet Detection — IEEE Research Benchmark
+exclude:
+  - artifacts/saved_models
+  - artifacts/evaluation
+  - notebooks
+  - src
+  - streamlit_pages
+  - presentation
+  - uv.lock
+  - fix-lfs-models.cmd
+  - fix-lfs-models.sh
+  - packages.txt
+  - requirements.txt
+  - pyproject.toml
+  - app.py
+  - main.py
